@@ -16,11 +16,16 @@ Cấu hình này chạy Web và FastAPI trên cùng một domain HTTPS, đồng 
 AUTH_SECRET=<chuỗi ngẫu nhiên dài, riêng cho ứng dụng>
 ADMIN_EMAIL=<email quản trị>
 ADMIN_PASSWORD=<mật khẩu quản trị mạnh>
+SEPAY_ENV=sandbox
+SEPAY_MERCHANT_ID=<merchant ID sandbox>
+SEPAY_SECRET_KEY=<secret key sandbox>
+SEPAY_IPN_SECRET=<secret tự đặt giống cấu hình IPN SePay>
+STORE_PUBLIC_URL=https://<domain-cua-ban>
 ```
 
 `STORE_DB` và `STORE_UPLOAD_DIR` đã có giá trị mặc định trong Dockerfile. Chỉ thay chúng nếu mount volume ở đường dẫn khác. Railway tạo tài khoản quản trị lần đầu khi khởi động, vì vậy hãy đặt `ADMIN_EMAIL` và `ADMIN_PASSWORD` trước lần chạy đầu.
 
-Đặt health check path là `/api/health`. Mở domain HTTPS để dùng Web; Desktop trên máy khác cấu hình API theo dạng `https://<domain>/api`.
+Đặt health check path là `/api/health`. Mở domain HTTPS để dùng Web; Desktop trên máy khác cấu hình API theo dạng `https://<domain>/api`. Trong SePay cấu hình IPN URL `https://<domain>/api/payments/sepay/ipn` và cùng secret với `SEPAY_IPN_SECRET`. Chỉ chuyển `SEPAY_ENV` sang `production` sau khi kiểm thử sandbox và đã thay đúng cặp key live.
 
 ## Lưu ý dữ liệu
 

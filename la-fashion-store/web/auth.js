@@ -15,9 +15,6 @@ export class AuthManager {
   bind() {
     document.getElementById("authMode").onclick = () => this.show(this.mode === "login" ? "register" : "login");
     document.getElementById("authClose").onclick = () => document.getElementById("authDialog").close();
-    document.getElementById("accountType").onchange = (event) => {
-      document.getElementById("storeNameField").hidden = event.target.value !== "seller";
-    };
     document.getElementById("authForm").onsubmit = (event) => this.submit(event);
     document.getElementById("accountBtn").onclick = () => this.accountAction();
   }
@@ -29,7 +26,7 @@ export class AuthManager {
     document.getElementById("authMode").textContent = mode === "login" ? "Tạo tài khoản" : "Đã có tài khoản? Đăng nhập";
     document.getElementById("nameField").hidden = mode === "login";
     document.getElementById("accountTypeField").hidden = mode === "login";
-    document.getElementById("storeNameField").hidden = mode === "login" || document.getElementById("accountType").value !== "seller";
+    document.getElementById("storeNameField").hidden = true;
     document.getElementById("authDialog").showModal();
   }
 
@@ -51,7 +48,7 @@ export class AuthManager {
 
   async accountAction() {
     if (!this.session) return this.show("login");
-    const action = prompt(`Đã đăng nhập: ${this.user.full_name}\nNhập logout để đăng xuất hoặc orders để xem đơn hàng.`);
+    const action = prompt(`Đã đăng nhập: ${this.user.full_name}\nNhập logout để đăng xuất, orders để xem đơn hàng hoặc pay để thanh toán lại đơn chưa trả.`);
     if (action === "logout") {
       this.session = null;
       localStorage.removeItem("la-auth");
@@ -60,7 +57,18 @@ export class AuthManager {
     } else if (action === "orders") {
       try {
         const rows = await this.api.request("/orders", {token: this.token});
-        this.notify(rows.length ? rows.map((order) => `Đơn #${order.id} · ${this.formatMoney(order.total)} · ${order.status}`).join(" | ") : "Bạn chưa có đơn hàng.");
+        this.notify(rows.length ? rows.map((order) => `Đơn #${order.id} · ${this.formatMoney(order.total)} · ${order.status} · ${order.payment_status === "paid" ? "Đã thanh toán" : "Chưa thanh toán"}`).join(" | ") : "Bạn chưa có đơn hàng.");
+      } catch (error) { this.notify(error.message); }
+    } else if (action === "pay") {
+      const orderId = prompt("Nhập mã đơn hàng cần thanh toán lại:");
+      if (!orderId) return;
+      try {
+        const order = await this.api.request(`/orders/${encodeURIComponent(orderId)}/payment`, {method: "POST", token: this.token});
+        const form = document.createElement("form"); form.method = "POST"; form.action = order.payment.action; form.hidden = true;
+        for (const [name, value] of Object.entries(order.payment.fields)) {
+          const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; form.append(input);
+        }
+        document.body.append(form); form.submit();
       } catch (error) { this.notify(error.message); }
     }
   }

@@ -54,15 +54,14 @@ class AuthService:
             raise HTTPException(401, "Phiên đăng nhập không hợp lệ hoặc đã hết hạn", headers={"WWW-Authenticate": "Bearer"})
 
     def register(self, body):
+        if body.account_type == "seller":
+            raise HTTPException(403, "Cửa hàng này chỉ có một người bán; tài khoản mới chỉ dành cho người mua")
         email = body.email.strip().lower()
         if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or not body.full_name.strip():
             raise HTTPException(422, "Email hoặc họ tên không hợp lệ")
         try:
             with self.db.connect() as conn:
                 cur = conn.execute("INSERT INTO users(email,full_name,password_hash,role) VALUES(?,?,?,'customer')", (email, body.full_name.strip(), self.hash_password(body.password)))
-                if body.account_type == "seller":
-                    store_name = (body.store_name or "").strip() or body.full_name.strip()
-                    conn.execute("INSERT INTO seller_profiles(user_id,store_name) VALUES(?,?)", (cur.lastrowid, store_name))
                 user_id = cur.lastrowid
         except sqlite3.IntegrityError as exc:
             raise HTTPException(409, "Email này đã được đăng ký") from exc
@@ -88,6 +87,6 @@ def current_user(authorization: str | None = Header(None)):
 
 
 def seller_or_admin(user: dict = Depends(current_user)):
-    if user["role"] != "admin" and not user.get("is_seller"):
-        raise HTTPException(403, "Hãy đăng ký tài khoản người bán để thao tác")
+    if user["role"] != "admin":
+        raise HTTPException(403, "Chỉ chủ cửa hàng mới được quản lý sản phẩm và trả lời khách")
     return user

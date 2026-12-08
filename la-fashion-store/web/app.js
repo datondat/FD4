@@ -19,6 +19,7 @@ class FashionStoreApp {
     document.getElementById("cartBtn").onclick = () => this.openCart();
     document.getElementById("imageFile").onchange = (event) => this.searchByImage(event);
     this.refreshHeader();
+    this.handlePaymentReturn();
   }
 
   notify(message) {
@@ -52,9 +53,44 @@ class FashionStoreApp {
     const phone = prompt("Số điện thoại nhận hàng:"); if (!phone) return;
     try {
       const order = await this.api.json("/orders", "POST", {items: this.cart, shipping_address: address, phone}, this.auth.token);
-      this.cart = []; this.refreshHeader();
-      this.notify(`Đã tạo đơn #${order.id} · tổng tiền ${this.money(order.total)} · trạng thái chờ xử lý.`);
+      sessionStorage.setItem(`la-checkout-${order.id}`, JSON.stringify(this.cart.map((line) => line.product_id)));
+      this.notify(`Đơn #${order.id} đã tạo · ${this.money(order.total)}. Đang chuyển tới cổng thanh toán…`);
+      const form = document.createElement("form");
+      form.method = "POST"; form.action = order.payment.action; form.hidden = true;
+      for (const [name, value] of Object.entries(order.payment.fields)) {
+        const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; form.append(input);
+      }
+      document.body.append(form); form.submit();
     } catch (error) { this.notify(error.message); }
+  }
+
+  async handlePaymentReturn() {
+    const query = new URLSearchParams(window.location.search);
+    const state = query.get("payment");
+    const orderId = query.get("order_id");
+    if (!state) return;
+    window.history.replaceState({}, "", window.location.pathname);
+    if (state !== "success") {
+      this.notify(state === "cancel" ? `Bạn đã hủy thanh toán đơn #${orderId}. Đơn vẫn chưa được xác nhận.` : `Thanh toán đơn #${orderId} chưa hoàn tất.`);
+      return;
+    }
+    this.notify(`Đã quay lại từ cổng thanh toán đơn #${orderId}. Đang chờ SePay xác nhận…`);
+    for (let attempt = 0; attempt < 10; attempt++) {
+      try {
+        const orders = await this.api.request("/orders", {token: this.auth.token});
+        const order = orders.find((item) => String(item.id) === String(orderId));
+        if (order?.payment_status === "paid") {
+          const bought = new Set(JSON.parse(sessionStorage.getItem(`la-checkout-${order.id}`) || "[]"));
+          this.cart = this.cart.filter((line) => !bought.has(line.product_id));
+          sessionStorage.removeItem(`la-checkout-${order.id}`);
+          this.refreshHeader();
+          this.notify(`Đã nhận thanh toán đơn #${order.id}.`);
+          return;
+        }
+      } catch { /* IPN confirmation may arrive after the return redirect. */ }
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+    this.notify(`Đang chờ xác nhận IPN cho đơn #${orderId}. Trạng thái sẽ cập nhật tại phần đơn hàng.`);
   }
 
   async searchByImage(event) {

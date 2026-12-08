@@ -31,8 +31,6 @@ class ChatService:
     def conversations(self, user):
         if user["role"] == "admin":
             clause, params = "", ()
-        elif user.get("is_seller"):
-            clause, params = "WHERE c.seller_id=?", (user["id"],)
         else:
             clause, params = "WHERE c.buyer_id=?", (user["id"],)
         with self.db.connect() as conn:
@@ -45,7 +43,7 @@ class ChatService:
         result=[]
         for row in rows:
             item=dict(row)
-            item["other_name"] = item["buyer_name"] if user.get("is_seller") or user["role"] == "admin" else item["seller_name"]
+            item["other_name"] = item["buyer_name"] if user["role"] == "admin" else item["seller_name"]
             result.append(item)
         return result
 
@@ -57,8 +55,8 @@ class ChatService:
                 JOIN users b ON b.id=c.buyer_id JOIN users s ON s.id=c.seller_id WHERE c.id=?""",(conversation_id,)).fetchone()
         if not row:
             raise HTTPException(404,"Không tìm thấy cuộc trò chuyện")
-        if user["role"] != "admin" and user["id"] not in (row["buyer_id"],row["seller_id"]):
-            raise HTTPException(403,"Bạn không có quyền xem cuộc trò chuyện này")
+        if user["role"] != "admin" and user["id"] != row["buyer_id"]:
+            raise HTTPException(403,"Chỉ người mua và chủ cửa hàng mới được xem cuộc trò chuyện này")
         return dict(row)
 
     def messages(self, conversation_id, user):

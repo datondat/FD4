@@ -33,7 +33,7 @@ class StoreService:
 
     def create_product(self, item, user, image_url=None, embedding=None):
         url = image_url if image_url is not None else item.image_url
-        owner = user["id"] if user.get("is_seller") else None
+        owner = user["id"] if user.get("is_seller") or user["role"] == "admin" else None
         with self.db.connect() as conn:
             cur = conn.execute("INSERT INTO products(name,category_id,price,description,image_url,stock,seller_id,image_embedding) VALUES(?,?,?,?,?,?,?,?)", (item.name, item.category_id, item.price, item.description, url, item.stock, owner, json.dumps(embedding) if embedding is not None else ""))
             row = conn.execute("SELECT * FROM products WHERE id=?", (cur.lastrowid,)).fetchone()
@@ -161,12 +161,14 @@ class StoreService:
                 if row["stock"] < quantity:
                     raise HTTPException(409, f"Sản phẩm {row['name']} không đủ tồn kho")
                 products.append((row, quantity)); total += row["price"] * quantity
-            cur = conn.execute("INSERT INTO orders(user_id,shipping_address,phone,total) VALUES(?,?,?,?)", (user["id"], body.shipping_address.strip(), body.phone.strip(), total))
+            if total <= 0:
+                raise HTTPException(422, "Tổng tiền đơn hàng phải lớn hơn 0")
+            cur = conn.execute("INSERT INTO orders(user_id,shipping_address,phone,total,status,payment_status) VALUES(?,?,?,?,'pending','unpaid')", (user["id"], body.shipping_address.strip(), body.phone.strip(), total))
             order_id = cur.lastrowid
             for row, quantity in products:
                 conn.execute("UPDATE products SET stock=stock-? WHERE id=?", (quantity, row["id"]))
                 conn.execute("INSERT INTO order_items(order_id,product_id,product_name,quantity,unit_price) VALUES(?,?,?,?,?)", (order_id, row["id"], row["name"], quantity, row["price"]))
-        return {"id": order_id, "total": total, "status": "pending", "items": len(products)}
+        return {"id": order_id, "total": total, "status": "pending", "payment_status": "unpaid", "items": len(products)}
 
     def orders(self, user):
         with self.db.connect() as conn:

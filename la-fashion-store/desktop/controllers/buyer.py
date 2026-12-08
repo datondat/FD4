@@ -1,4 +1,8 @@
 """Buyer storefront workflows: browse, cart, checkout, and reviews."""
+import html
+import tempfile
+import webbrowser
+from pathlib import Path
 from tkinter import messagebox, simpledialog
 from urllib.parse import urlencode
 
@@ -98,11 +102,15 @@ class BuyerController:
         payload = {"items": [{"product_id": line["product_id"], "quantity": line["quantity"]} for line in lines], "shipping_address": address.strip(), "phone": phone.strip()}
         try:
             order = self.window.api.request("/orders", "POST", payload)
-            self.cart.clear()
-            self.update_cart_summary()
+            payment = order["payment"]
+            inputs = "\n".join(f'<input type="hidden" name="{html.escape(str(key), quote=True)}" value="{html.escape(str(value), quote=True)}">' for key, value in payment["fields"].items())
+            page = f'<!doctype html><html lang="vi"><meta charset="utf-8"><title>Chuyển tới thanh toán</title><body><form id="pay" method="post" action="{html.escape(payment["action"], quote=True)}">{inputs}</form><p>Đang chuyển tới cổng thanh toán SePay…</p><script>document.getElementById("pay").submit()</script></body></html>'
+            payment_file = Path(tempfile.gettempdir()) / f"la-fashion-payment-{order['id']}.html"
+            payment_file.write_text(page, encoding="utf-8")
+            webbrowser.open(payment_file.as_uri())
             self.refresh_products()
             self.window.order_controller.refresh_orders()
-            messagebox.showinfo("Đặt hàng thành công", f"Đơn hàng #{order['id']} đã được tạo. Tổng tiền: {order['total']:,.0f} ₫", parent=self.window)
+            messagebox.showinfo("Đơn hàng đã tạo", f"Đơn #{order['id']} · {order['total']:,.0f} ₫. Hoàn tất thanh toán trên trình duyệt; trạng thái sẽ cập nhật sau khi SePay xác nhận.", parent=self.window)
         except ApiError as exc:
             messagebox.showerror("Không đặt được hàng", str(exc), parent=self.window)
 

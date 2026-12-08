@@ -32,19 +32,19 @@ Hai lệnh bind lên `0.0.0.0`, để máy khác trong LAN có thể kết nối
 
 ## Cấu trúc mã nguồn
 
-Desktop có tab **CỬA HÀNG** cho người mua tìm/lọc sản phẩm, thêm vào giỏ, đặt hàng và đánh giá; tab quản lý sản phẩm dành cho người bán/quản trị. Người mua có thể tạo tài khoản trực tiếp từ nút **Đăng ký người mua**. Mã được chia theo vai trò và tính năng để dễ mở rộng:
+Desktop có tab **CỬA HÀNG** cho người mua tìm/lọc sản phẩm, thêm vào giỏ, đặt hàng và đánh giá; tab quản lý sản phẩm chỉ dành cho chủ cửa hàng/quản trị. Người mua có thể tạo tài khoản trực tiếp từ nút **Đăng ký người mua**. Mã được chia theo vai trò và tính năng để dễ mở rộng:
 
 ```text
 backend/app/       cấu hình, schema, database, services và routers FastAPI
-backend/app/services/  AuthService, StoreService, ChatService, ImageSearchService
-backend/app/routers/   API tài khoản, danh mục/đánh giá, chat WebSocket, người bán, đơn hàng, tìm ảnh
+backend/app/services/  AuthService, StoreService, ChatService, PaymentService, ImageSearchService
+backend/app/routers/   API tài khoản, danh mục/đánh giá, chat, thanh toán/IPN, đơn hàng, tìm ảnh
 desktop/          app.py khởi chạy; main_window.py ghép giao diện; ProductDialog, ApiClient, constants
-desktop/controllers/  AccountController, BuyerController, ProductController, OrderController
+desktop/controllers/  AccountController, BuyerController, ChatController, ProductController, OrderController
 desktop/views/    StoreView (người mua), ProductsView, OrdersView, ImageSearchView
 web/               ApiClient và các lớp AuthManager, ProductCatalog, ReviewManager, SellerPortal
 ```
 
-`backend.app.main` là điểm khởi chạy và ghép router; lớp dịch vụ xử lý nghiệp vụ, lớp truy cập dữ liệu quản lý SQLite, còn router nhận/gửi HTTP. Desktop chạy dưới dạng module để dùng các lớp UI và API riêng.
+`backend.app.main` là điểm khởi chạy và ghép router; lớp dịch vụ xử lý nghiệp vụ, lớp truy cập dữ liệu quản lý SQLite, còn router nhận/gửi HTTP. Desktop chạy dưới dạng module để dùng các lớp UI và API riêng. Trong tab **ĐƠN HÀNG**, người mua có thể chọn một đơn chưa trả rồi bấm **Thanh toán đơn đã chọn** để mở lại checkout. Trên Web, nhập `pay` trong hộp thoại tài khoản rồi nhập mã đơn; SePay IPN vẫn là nguồn xác nhận trạng thái thanh toán.
 
 Muốn đưa Web/API lên host luôn hoạt động và giữ database/ảnh qua các lần khởi động lại, xem [hướng dẫn triển khai Railway](DEPLOY_RAILWAY.md). Cấu hình deploy dùng Dockerfile, một replica và persistent volume; vẫn dùng SQLite hiện tại, chưa tự chuyển sang PostgreSQL.
 
@@ -73,20 +73,36 @@ Nếu không cần huấn luyện lại, máy chủ đã có mô hình `ai/artif
 
 ## Tài khoản và quản lý cửa hàng
 
-Người mua đăng ký tài khoản để đặt hàng và đánh giá sản phẩm (mỗi tài khoản có thể cập nhật đánh giá của mình). Người bán chọn **Người bán** khi đăng ký, nhập tên cửa hàng, sau đó mở **Kênh người bán** trên Web để tải ảnh, đăng sản phẩm và phản hồi đánh giá. Ảnh được lưu trong `data/uploads/products/` trên máy chủ và được chia sẻ tới các máy trong LAN; hãy sao lưu cùng cơ sở dữ liệu.
+Người mua đăng ký tài khoản để đặt hàng, đánh giá sản phẩm và chat tư vấn. Chỉ tài khoản quản trị do `ADMIN_EMAIL`/`ADMIN_PASSWORD` tạo mới được quản lý cửa hàng, đăng sản phẩm và phản hồi đánh giá; khách hàng không thể tự đăng ký tài khoản người bán. Ảnh được lưu trong `data/uploads/products/` trên máy chủ và được chia sẻ tới các máy trong LAN; hãy sao lưu cùng cơ sở dữ liệu.
 
-## Chat tư vấn người mua và người bán
+## Thanh toán ngân hàng qua SePay
 
-Người mua đăng nhập, mở sản phẩm do người bán đăng, rồi chọn **Chat với người bán**. Người bán đăng nhập Web hoặc Desktop và mở **Tin nhắn** / **Tin nhắn tư vấn** để trả lời. Mỗi cuộc trò chuyện gắn với một sản phẩm; lịch sử được lưu trong `data/products.db`, tin nhắn mới truyền trực tiếp qua WebSocket và hiện cho hai bên đang mở hội thoại.
+Dự án tích hợp checkout SePay cho chuyển khoản VietQR. SePay gửi IPN về API; chỉ IPN có `X-Secret-Key` đúng, mã hóa đơn/số tiền khớp và trạng thái giao dịch hợp lệ mới chuyển `payment_status` sang `paid`. Trang redirect thành công của khách không tự xác nhận tiền. Đơn hàng và mã giao dịch được lưu trong SQLite.
+
+1. Tạo tài khoản SePay, bật Payment Gateway và lấy Merchant ID + Secret Key cho **Sandbox**.
+2. Dùng `.env.example` làm mẫu, rồi đặt các giá trị vào Environment Variables của PyCharm/PowerShell hoặc host (dự án không tự nạp file `.env`). Không commit key thật lên Git hoặc gửi key vào chat.
+3. Trong SePay cấu hình IPN URL là `https://TEN-MIEN-CUA-BAN/api/payments/sepay/ipn`, kiểu xác thực Secret Key, và dùng cùng giá trị với `SEPAY_IPN_SECRET`.
+4. Đặt `STORE_PUBLIC_URL` thành địa chỉ Web có thể truy cập; production cần HTTPS công khai. Giữ `SEPAY_ENV=sandbox` đến khi đã kiểm tra luồng test; sau khi merchant/ngân hàng được kích hoạt production mới chuyển sang `production` và thay cặp key bằng key live.
+5. Cài lại dependencies rồi khởi động API:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+SePay sandbox dùng dữ liệu giả lập, không chuyển tiền thật. IPN và callback phải gọi được từ Internet; khi chạy local, dùng URL HTTPS public/tunnel cho môi trường thử nghiệm; không dùng localhost cho webhook. Tài khoản SePay hỗ trợ nhiều ngân hàng, điều kiện kết nối/phí phụ thuộc ngân hàng và gói dịch vụ; kiểm tra trong dashboard trước khi dùng live. Xem [tài liệu checkout SePay](https://developer.sepay.vn/vi/cong-thanh-toan/API/don-hang/form-thanh-toan), [sandbox](https://developer.sepay.vn/vi/cong-thanh-toan/sandbox), [IPN](https://developer.sepay.vn/vi/cong-thanh-toan/IPN).
+
+## Chat tư vấn người mua và chủ cửa hàng
+
+Người mua đăng nhập, mở sản phẩm do chủ cửa hàng đăng, rồi chọn **Chat với người bán**. Chủ cửa hàng đăng nhập tài khoản quản trị Web hoặc Desktop và mở **Tin nhắn** / **Tin nhắn tư vấn** để trả lời. Mỗi cuộc trò chuyện gắn với một sản phẩm; lịch sử được lưu trong `data/products.db`, tin nhắn mới truyền trực tiếp qua WebSocket và hiện cho hai bên đang mở hội thoại.
 
 Desktop cần cài thêm thư viện WebSocket client; cài bằng `python -m pip install -r requirements-desktop.txt` (hoặc `requirements.txt`). Để chat trực tiếp giữa các máy, API phải đang chạy trên máy chủ và các máy khách trỏ đến cùng API. Lệnh chạy API mặc định mở một worker, phù hợp với bộ quản lý kết nối chat hiện tại.
 
 ## Thêm sản phẩm và ảnh
 
-Có ba cách thêm sản phẩm:
+Chỉ tài khoản quản trị chủ cửa hàng được đăng sản phẩm. Có ba cách thêm sản phẩm:
 
-- **Web:** đăng nhập tài khoản người bán, mở **Kênh người bán**, điền thông tin và chọn ảnh. Ảnh được tải lên máy chủ, lưu trong `data/uploads/products/` và dùng cho tìm kiếm ảnh AI.
-- **Desktop:** đăng nhập tài khoản người bán/quản trị, vào tab **SẢN PHẨM** → **Thêm sản phẩm**. Có thể chọn ảnh từ máy ngay trong hộp thoại. Nếu không chọn ảnh, có thể điền URL ảnh.
+- **Web:** đăng nhập tài khoản quản trị, mở **Kênh người bán**, điền thông tin và chọn ảnh. Ảnh được tải lên máy chủ, lưu trong `data/uploads/products/` và dùng cho tìm kiếm ảnh AI.
+- **Desktop:** đăng nhập tài khoản quản trị, vào tab **QUẢN LÝ SẢN PHẨM** → **Thêm sản phẩm**. Có thể chọn ảnh từ máy ngay trong hộp thoại. Nếu không chọn ảnh, có thể điền URL ảnh.
 - **Nhập nhiều sản phẩm:** dùng `tools/import_products.py` cùng CSV và thư mục ảnh. Mỗi dòng có một sản phẩm; ảnh cần là file JPG, PNG hoặc WebP dưới 8 MB.
 
 Ví dụ chuẩn bị thư mục `catalog-import`:
@@ -104,13 +120,13 @@ CSV cần các cột `name,category_id,price,stock,description,image`. `category
 Khi API đang chạy, chạy trong Terminal tại thư mục gốc dự án:
 
 ```powershell
-python tools/import_products.py catalog-import/products.csv --email seller@example.com
+python tools/import_products.py catalog-import/products.csv --email admin@local.test
 ```
 
-Nhập mật khẩu người bán khi được hỏi. Nếu API ở máy chủ khác:
+Nhập mật khẩu tài khoản quản trị khi được hỏi. Nếu API ở máy chủ khác:
 
 ```powershell
-python tools/import_products.py catalog-import/products.csv --api http://192.168.1.25:8000/api --email seller@example.com
+python tools/import_products.py catalog-import/products.csv --api http://192.168.1.25:8000/api --email admin@local.test
 ```
 
 Công cụ tải từng ảnh lên API và tiếp tục các dòng còn lại nếu một dòng lỗi; cuối cùng sẽ báo số dòng thành công/thất bại. Ảnh sản phẩm được lưu trên máy chủ và tạo vector đặc trưng để dùng tìm kiếm bằng AI. Nên chuẩn hóa ảnh vuông, đủ sáng, nền gọn; chọn ảnh đúng sản phẩm và danh mục. Hãy sao lưu `data/products.db` cùng `data/uploads/products/`.

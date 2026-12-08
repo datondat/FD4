@@ -71,6 +71,22 @@ class Database:
             order_id INTEGER NOT NULL, product_id INTEGER NOT NULL,
             product_name TEXT NOT NULL, quantity INTEGER NOT NULL, unit_price REAL NOT NULL,
             FOREIGN KEY(order_id) REFERENCES orders(id))""")
+        order_columns = {row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()}
+        for name, definition in (
+            ("payment_status", "TEXT NOT NULL DEFAULT 'unpaid'"),
+            ("payment_method", "TEXT NOT NULL DEFAULT 'sepay'"),
+            ("payment_invoice", "TEXT"),
+            ("payment_reference", "TEXT"),
+            ("paid_at", "TEXT"),
+        ):
+            if name not in order_columns:
+                conn.execute(f"ALTER TABLE orders ADD COLUMN {name} {definition}")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_payment_invoice ON orders(payment_invoice)")
+        conn.execute("""CREATE TABLE IF NOT EXISTS payment_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL,
+            provider_event_id TEXT NOT NULL UNIQUE, order_id INTEGER NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(order_id) REFERENCES orders(id))""")
 
     @staticmethod
     def serialize_product(row, include_embedding=False):
@@ -96,8 +112,7 @@ class Database:
             row = db.execute("SELECT id,email,full_name,role FROM users WHERE id=?", (user_id,)).fetchone()
             if not row:
                 return None
-            seller = db.execute("SELECT 1 FROM seller_profiles WHERE user_id=?", (user_id,)).fetchone()
-        return {**dict(row), "is_seller": bool(seller)}
+        return {**dict(row), "is_seller": row["role"] == "admin"}
 
 
 database = Database()

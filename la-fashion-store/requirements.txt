@@ -1,0 +1,8 @@
+﻿# Python 3.10+
+numpy>=1.26
+Pillow>=10.0
+torch>=2.2
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+websocket-client>=1.7

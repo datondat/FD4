@@ -1,0 +1,6 @@
+# API runtime dependencies; install CPU-only PyTorch separately in Dockerfile.
+numpy>=1.26
+Pillow>=10.0
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9

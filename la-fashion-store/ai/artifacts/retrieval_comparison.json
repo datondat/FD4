@@ -1,0 +1,25 @@
+{
+  "evaluation": "dev set, 1950 images, same preprocessing; old classification checkpoint compared against contrastive candidate",
+  "baseline": {
+    "accuracy": 0.8523076923,
+    "macro_precision": 0.8172554154,
+    "macro_recall": 0.8037916667,
+    "macro_f1": 0.8082582176,
+    "recall_at_1": 0.8630769253,
+    "recall_at_5": 0.9420512915
+  },
+  "contrastive": {
+    "accuracy": 0.9220512821,
+    "macro_precision": 0.9037559259,
+    "macro_recall": 0.8896666667,
+    "macro_f1": 0.8927797696,
+    "recall_at_1": 0.8933333158,
+    "recall_at_5": 0.9605128169
+  },
+  "delta": {
+    "accuracy": 0.0697435898,
+    "macro_f1": 0.084521552,
+    "recall_at_1": 0.0302563906,
+    "recall_at_5": 0.0184615254
+  }
+}

@@ -1,0 +1,3 @@
+# Desktop client chỉ cần Pillow; Tkinter có sẵn trong bản cài Python Windows.
+Pillow>=10.0
+websocket-client>=1.7

@@ -5,6 +5,7 @@ from urllib.parse import urlencode
 from ..api_client import ApiError
 from ..constants import CATEGORIES, CATEGORY_TO_ID
 from ..product_dialog import ProductDialog
+from ..review_dialog import SellerReviewsDialog
 
 
 class ProductController:
@@ -63,6 +64,7 @@ class ProductController:
             else:
                 self.window.api.request("/products", "POST", payload)
             self.refresh_products()
+            self.window.buyer_controller.refresh_products()
         except ApiError as exc:
             messagebox.showerror("Không thêm được sản phẩm", str(exc), parent=self.window)
 
@@ -76,11 +78,19 @@ class ProductController:
             return
         try:
             payload = dict(dialog.result)
-            payload.pop("image_file", None)
+            image_path = payload.pop("image_file", "")
             self.window.api.request(f"/products/{product['id']}", "PUT", payload)
+            if image_path:
+                self.window.api.request(f"/seller/products/{product['id']}/image", "POST", file_path=image_path, file_field="image")
             self.refresh_products()
+            self.window.buyer_controller.refresh_products()
         except ApiError as exc:
             messagebox.showerror("Không cập nhật được sản phẩm", str(exc), parent=self.window)
+
+    def manage_reviews(self):
+        product = self._selected_product()
+        if product:
+            SellerReviewsDialog(self.window, self.window.api, product)
 
     def delete_product(self):
         product = self._selected_product()
@@ -89,5 +99,6 @@ class ProductController:
         try:
             self.window.api.request(f"/products/{product['id']}", "DELETE")
             self.refresh_products()
+            self.window.buyer_controller.refresh_products()
         except ApiError as exc:
             messagebox.showerror("Không xóa được sản phẩm", str(exc), parent=self.window)

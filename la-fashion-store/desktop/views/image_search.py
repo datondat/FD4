@@ -13,6 +13,7 @@ class ImageSearchView(ttk.Frame):
         super().__init__(parent, padding=18)
         self.controller = controller
         self.preview_image = None
+        self.result_products = {}
         self._build()
 
     def _build(self):
@@ -37,6 +38,43 @@ class ImageSearchView(ttk.Frame):
         right = right_panel.content; right.configure(padx=14, pady=14)
         ttk.Label(right, text="Sản phẩm phù hợp nhất", font=("Segoe UI", 11, "bold"), background="#ffffff").pack(anchor="w", pady=(0, 8))
         self.results = create_table(right, [("id", "Mã", 65), ("name", "Tên sản phẩm", 250), ("category", "Danh mục", 160), ("similarity", "Phù hợp ảnh", 95), ("price", "Giá (VND)", 120), ("stock", "Tồn kho", 80)])
+        self.results.bind("<Double-1>", lambda _event: self.open_in_store())
+        actions = ttk.Frame(right)
+        actions.pack(fill="x", pady=(10, 0))
+        ttk.Button(actions, text="Xem chi tiết", command=self.open_in_store).pack(side="left")
+        ttk.Button(actions, text="Thêm vào giỏ", command=self.add_to_cart).pack(side="left", padx=(8, 0))
+        ttk.Button(actions, text="Đánh giá", command=self.review_product).pack(side="left", padx=(8, 0))
+        ttk.Button(actions, text="Chat tư vấn", command=self.chat_seller).pack(side="left", padx=(8, 0))
+
+    def selected_product(self):
+        selection = self.results.selection()
+        return self.result_products.get(int(selection[0])) if selection else None
+
+    def add_to_cart(self):
+        item = self.selected_product()
+        if item:
+            self.controller.buyer_controller.add_to_cart(item)
+
+    def review_product(self):
+        item = self.selected_product()
+        if item:
+            self.controller.buyer_controller.review_product(item)
+
+    def chat_seller(self):
+        item = self.selected_product()
+        if item:
+            self.controller.buyer_controller.chat_selected(item)
+
+    def open_in_store(self):
+        item = self.selected_product()
+        if not item:
+            return
+        buyer = self.controller.buyer_controller
+        self.controller.store_view.query_var.set("")
+        self.controller.store_view.category_var.set("Tất cả danh mục")
+        buyer.refresh_products()
+        self.controller.tabs.select(self.controller.store_view)
+        self.controller.store_view.select_product(item["id"])
 
     def classify(self):
         path = filedialog.askopenfilename(title="Chọn ảnh thời trang", filetypes=[("Ảnh", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Tất cả", "*.*")])
@@ -55,6 +93,7 @@ class ImageSearchView(ttk.Frame):
             lines.append(f"\nXếp hạng trực tiếp: {result.get('search_time_ms', 0):.0f} ms")
             self.summary.configure(text="\n".join(lines))
             self.results.delete(*self.results.get_children())
+            self.result_products = {item["id"]: item for item in result["products"]}
             for item in result["products"]:
                 values = (item["id"], item["name"], item["category"], f"{item.get('similarity', 0):.0%}", f"{item['price']:,.0f}", item["stock"])
                 self.results.insert("", "end", iid=str(item["id"]), values=values)

@@ -48,13 +48,15 @@ class ProductsView(ttk.Frame):
         self.edit_button.pack(side="left", padx=8)
         self.delete_button = ttk.Button(actions, text="Xóa sản phẩm", command=self.controller.delete_product)
         self.delete_button.pack(side="left")
+        self.reviews_button = ttk.Button(actions, text="Đánh giá & phản hồi", command=self.controller.manage_reviews)
+        self.reviews_button.pack(side="left", padx=(8, 0))
         ttk.Button(actions, text="Tin nhắn tư vấn", command=self.controller.window.chat_controller.open_inbox).pack(side="left", padx=(12, 0))
         ttk.Label(actions, text="Nhấp đúp một dòng để sửa", style="Sub.TLabel").pack(side="right")
         self.set_manage_enabled(False)
 
     def set_manage_enabled(self, enabled):
         state = "normal" if enabled else "disabled"
-        for button in (self.add_button, self.edit_button, self.delete_button):
+        for button in (self.add_button, self.edit_button, self.delete_button, self.reviews_button):
             button.configure(state=state)
 
     def clear_filters(self):

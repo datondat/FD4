@@ -35,13 +35,13 @@ class ProductDialog(tk.Toplevel):
                 widget = ttk.Entry(frame, textvariable=variable, width=41)
             widget.grid(row=row, column=1, sticky="ew", pady=6)
             self.widgets[label] = widget
-        if not product:
-            ttk.Label(frame, text="Ảnh sản phẩm").grid(row=7, column=0, sticky="w", pady=6, padx=(0, 15))
-            image_row = ttk.Frame(frame)
-            image_row.grid(row=7, column=1, sticky="ew", pady=6)
-            self.image_label = ttk.Label(image_row, text="Chưa chọn ảnh", width=25)
-            self.image_label.pack(side="left", padx=(0, 8))
-            ttk.Button(image_row, text="Chọn ảnh…", command=self.choose_image).pack(side="left")
+        ttk.Label(frame, text="Ảnh sản phẩm").grid(row=7, column=0, sticky="w", pady=6, padx=(0, 15))
+        image_row = ttk.Frame(frame)
+        image_row.grid(row=7, column=1, sticky="ew", pady=6)
+        current_image = "Đang dùng ảnh hiện tại" if product and product.get("image_url") else "Chưa chọn ảnh"
+        self.image_label = ttk.Label(image_row, text=current_image, width=25)
+        self.image_label.pack(side="left", padx=(0, 8))
+        ttk.Button(image_row, text="Thay ảnh…" if product else "Chọn ảnh…", command=self.choose_image).pack(side="left")
         actions = ttk.Frame(frame)
         actions.grid(row=8, column=0, columnspan=2, sticky="e", pady=(16, 0))
         ttk.Button(actions, text="Hủy", command=self.destroy).pack(side="right", padx=(8, 0))

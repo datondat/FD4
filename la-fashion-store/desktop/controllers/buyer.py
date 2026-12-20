@@ -1,5 +1,6 @@
 """Buyer storefront workflows: browse, cart, checkout, and reviews."""
 import html
+import json
 import tkinter as tk
 import tempfile
 import webbrowser
@@ -8,6 +9,7 @@ from tkinter import messagebox, simpledialog, ttk
 from urllib.parse import urlencode
 
 from ..api_client import ApiError
+from ..api_client import SETTINGS_DIR
 from ..constants import CATEGORY_TO_ID
 
 
@@ -16,7 +18,44 @@ class BuyerController:
         self.window = window
         self.products = []
         self.cart = {}
+        self.cart_owner = "guest"
+        self.cart_file = SETTINGS_DIR / "desktop-carts.json"
+        self._load_cart(self.cart_owner)
         self.cart_dialog = None
+
+    def _read_saved_carts(self):
+        try:
+            return json.loads(self.cart_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def _load_cart(self, owner):
+        carts = self._read_saved_carts()
+        saved = carts.get(owner, {})
+        self.cart = {int(product_id): line for product_id, line in saved.items()}
+
+    def _save_cart(self):
+        carts = self._read_saved_carts()
+        carts[self.cart_owner] = {str(product_id): line for product_id, line in self.cart.items()}
+        try:
+            SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
+            self.cart_file.write_text(json.dumps(carts, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError:
+            pass
+
+    def switch_cart_owner(self, owner, clear_target=False):
+        self._save_cart()
+        self.cart_owner = str(owner)
+        if clear_target:
+            carts = self._read_saved_carts()
+            carts[self.cart_owner] = {}
+            try:
+                SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
+                self.cart_file.write_text(json.dumps(carts, ensure_ascii=False, indent=2), encoding="utf-8")
+            except OSError:
+                pass
+        self._load_cart(self.cart_owner)
+        self.update_cart_summary()
 
     def refresh_products(self):
         view = self.window.store_view
@@ -28,24 +67,20 @@ class BuyerController:
             params["category_id"] = CATEGORY_TO_ID[category_name]
         try:
             self.products = self.window.api.request("/products?" + urlencode(params))
-            view.tree.delete(*view.tree.get_children())
-            for item in self.products:
-                view.tree.insert("", "end", iid=str(item["id"]), values=(item["name"], item["category"], f"{item['price']:,.0f} ₫", item["stock"], f"★ {item.get('average_rating', 0):.1f}"))
-            view.count.configure(text=f"{len(self.products)} sản phẩm")
+            view.render_products(self.products)
         except ApiError as exc:
             messagebox.showerror("Không tải được cửa hàng", str(exc), parent=self.window)
 
     def selected_product(self, notify=True):
-        selection = self.window.store_view.tree.selection()
-        if not selection:
+        product_id = self.window.store_view.selected_id
+        if product_id is None:
             if notify:
-                messagebox.showinfo("Chọn sản phẩm", "Chọn sản phẩm trong danh sách trước.", parent=self.window)
+                messagebox.showinfo("Chọn sản phẩm", "Chọn một sản phẩm trước.", parent=self.window)
             return None
-        product_id = int(selection[0])
         return next((item for item in self.products if item["id"] == product_id), None)
 
-    def show_details(self, _event=None):
-        item = self.selected_product(False)
+    def show_details(self, item=None):
+        item = item or self.selected_product(False)
         if not item:
             return
         description = item.get("description") or "Chưa có mô tả sản phẩm."
@@ -56,14 +91,22 @@ class BuyerController:
         self.window.store_view.details.delete("1.0", "end")
         self.window.store_view.details.insert("1.0", text)
         self.window.store_view.details.configure(state="disabled")
+        self._show_product_image(item)
 
-    def chat_selected(self):
-        item = self.selected_product()
+    def _show_product_image(self, item):
+        view = self.window.store_view
+        image_label = view.card_image_labels.get(item["id"])
+        photo = getattr(image_label, "image", None)
+        view.product_image.configure(image=photo or "", text="" if photo else ("Đang tải ảnh…" if item.get("image_url") else "Chưa có ảnh"))
+        view.product_image.image = photo
+
+    def chat_selected(self, item=None):
+        item = item or self.selected_product()
         if item:
             self.window.chat_controller.start_for_product(item)
 
-    def add_to_cart(self):
-        item = self.selected_product()
+    def add_to_cart(self, item=None):
+        item = item or self.selected_product()
         if not item:
             return
         if item["stock"] <= 0:
@@ -77,6 +120,7 @@ class BuyerController:
         self.update_cart_summary()
 
     def update_cart_summary(self):
+        self._save_cart()
         lines = list(self.cart.values())
         quantity = sum(line["quantity"] for line in lines)
         total = sum(line["price"] * line["quantity"] for line in lines)
@@ -246,8 +290,8 @@ class BuyerController:
         payment_file.write_text(page, encoding="utf-8")
         webbrowser.open(payment_file.as_uri())
 
-    def review_product(self):
-        item = self.selected_product()
+    def review_product(self, item=None):
+        item = item or self.selected_product()
         if not item:
             return
         try:

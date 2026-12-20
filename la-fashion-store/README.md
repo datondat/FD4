@@ -1,23 +1,28 @@
 # Hệ thống cửa hàng thời trang đa nền tảng tích hợp AI
 
-Desktop Python/Tkinter và Web dùng chung một API trung tâm. Chạy API cùng SQLite trên **một máy chủ**; các máy khác trong cùng mạng LAN kết nối về máy đó để cùng xem và cập nhật sản phẩm/đơn hàng. Không chạy API riêng trên từng máy khách.
+Xem [hướng dẫn chạy thử với XAMPP và dữ liệu demo](HUONG_DAN_CHAY_DEMO.md).
+
+Desktop Python/Tkinter và Web dùng chung một API trung tâm. Chạy API cùng MySQL/MariaDB của XAMPP trên **một máy chủ**; các máy khác trong cùng mạng LAN kết nối về API đó để cùng xem và cập nhật sản phẩm/đơn hàng. Không chạy API riêng trên từng máy khách.
 
 ## Cài đặt máy chủ
 
-Yêu cầu Python 3.10+. Giải nén gói dự án trên máy sẽ làm máy chủ, mở PowerShell tại thư mục dự án rồi cài:
+Yêu cầu Python 3.10+ và XAMPP có MySQL/MariaDB. Trên XAMPP Control Panel, bấm **Start** ở dòng **MySQL**. Mở `http://localhost/phpmyadmin`, tạo database `la_fashion_store` với collation `utf8mb4_unicode_ci`, hoặc import file `database/xampp_create_database.sql`. API sẽ tự tạo các bảng khi khởi chạy lần đầu. Apache chỉ cần bật nếu muốn dùng phpMyAdmin.
+
+Giải nén gói dự án trên máy sẽ làm máy chủ, mở PowerShell tại thư mục dự án rồi cài:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
 ```
+
+Ứng dụng tự đọc file `.env` ở thư mục gốc dự án. Mở file đó và kiểm tra `DB_HOST=127.0.0.1`, `DB_PORT=3307`, `DB_NAME=la_fashion_store`, `DB_USER=root`, `DB_PASSWORD=`. Theo ảnh XAMPP bạn gửi, port là `3307`; nếu bạn đổi port thì sửa `DB_PORT`. Nếu MySQL có mật khẩu, nhập mật khẩu đó sau `DB_PASSWORD=`.
 
 Khởi chạy API lần đầu với tài khoản quản trị và khóa riêng (thay các giá trị mẫu):
 
 ```powershell
-$env:ADMIN_EMAIL = "admin@local.test"
-$env:ADMIN_PASSWORD = "REPLACE_WITH_A_LONG_PASSWORD"
-$env:AUTH_SECRET = "REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS"
 .\start_api.bat
 ```
 
@@ -28,7 +33,7 @@ Mở PowerShell thứ hai trên máy chủ, kích hoạt môi trường rồi ch
 .\start_web.bat
 ```
 
-Hai lệnh bind lên `0.0.0.0`, để máy khác trong LAN có thể kết nối. Dữ liệu dùng chung được lưu tại `data/products.db` trên máy chủ. Hãy giữ máy chủ bật khi các máy khác đang dùng.
+Hai lệnh bind lên `0.0.0.0`, để máy khác trong LAN có thể kết nối. Dữ liệu dùng chung nằm trong database `la_fashion_store` trên XAMPP của máy chủ; ảnh tải lên vẫn nằm trong `data/uploads/products/`. Hãy giữ XAMPP MySQL và máy chủ API bật khi các máy khác đang dùng.
 
 ## Cấu trúc mã nguồn
 
@@ -44,9 +49,9 @@ desktop/views/    StoreView (người mua), ProductsView, OrdersView, ImageSearc
 web/               ApiClient và các lớp AuthManager, ProductCatalog, ReviewManager, SellerPortal
 ```
 
-`backend.app.main` là điểm khởi chạy và ghép router; lớp dịch vụ xử lý nghiệp vụ, lớp truy cập dữ liệu quản lý SQLite, còn router nhận/gửi HTTP. Desktop chạy dưới dạng module để dùng các lớp UI và API riêng. Trong tab **ĐƠN HÀNG**, người mua có thể chọn một đơn chưa trả rồi bấm **Thanh toán đơn đã chọn** để mở lại checkout. Trên Web, nhập `pay` trong hộp thoại tài khoản rồi nhập mã đơn; SePay IPN vẫn là nguồn xác nhận trạng thái thanh toán.
+`backend.app.main` là điểm khởi chạy và ghép router; lớp dịch vụ xử lý nghiệp vụ, lớp truy cập dữ liệu quản lý MySQL/MariaDB, còn router nhận/gửi HTTP. Desktop chạy dưới dạng module để dùng các lớp UI và API riêng. Trong tab **ĐƠN HÀNG**, người mua có thể chọn một đơn chưa trả rồi bấm **Thanh toán đơn đã chọn** để mở lại checkout. Trên Web, nhập `pay` trong hộp thoại tài khoản rồi nhập mã đơn; SePay IPN vẫn là nguồn xác nhận trạng thái thanh toán.
 
-Muốn đưa Web/API lên host luôn hoạt động và giữ database/ảnh qua các lần khởi động lại, xem [hướng dẫn triển khai Railway](DEPLOY_RAILWAY.md). Cấu hình deploy dùng Dockerfile, một replica và persistent volume; vẫn dùng SQLite hiện tại, chưa tự chuyển sang PostgreSQL.
+Muốn đưa Web/API lên Railway, cần cung cấp một máy chủ MySQL/MariaDB có kết nối TCP công khai hoặc private networking và đặt `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` trong Railway. XAMPP trên máy tính cá nhân thường không truy cập được từ Railway qua Internet; Railway không thể kết nối tới `127.0.0.1` của máy bạn. Xem [hướng dẫn triển khai Railway](DEPLOY_RAILWAY.md).
 
 ## Mở trên các máy khác
 
@@ -77,7 +82,7 @@ Người mua đăng ký tài khoản để đặt hàng, đánh giá sản phẩ
 
 ## Thanh toán ngân hàng qua SePay
 
-Dự án tích hợp checkout SePay cho chuyển khoản VietQR. SePay gửi IPN về API; chỉ IPN có `X-Secret-Key` đúng, mã hóa đơn/số tiền khớp và trạng thái giao dịch hợp lệ mới chuyển `payment_status` sang `paid`. Trang redirect thành công của khách không tự xác nhận tiền. Đơn hàng và mã giao dịch được lưu trong SQLite.
+Dự án tích hợp checkout SePay cho chuyển khoản VietQR. SePay gửi IPN về API; chỉ IPN có `X-Secret-Key` đúng, mã hóa đơn/số tiền khớp và trạng thái giao dịch hợp lệ mới chuyển `payment_status` sang `paid`. Trang redirect thành công của khách không tự xác nhận tiền. Đơn hàng và mã giao dịch được lưu trong MySQL/MariaDB.
 
 1. Tạo tài khoản SePay, bật Payment Gateway và lấy Merchant ID + Secret Key cho **Sandbox**.
 2. Dùng `.env.example` làm mẫu, rồi đặt các giá trị vào Environment Variables của PyCharm/PowerShell hoặc host (dự án không tự nạp file `.env`). Không commit key thật lên Git hoặc gửi key vào chat.
@@ -93,7 +98,7 @@ SePay sandbox dùng dữ liệu giả lập, không chuyển tiền thật. IPN 
 
 ## Chat tư vấn người mua và chủ cửa hàng
 
-Người mua đăng nhập, mở sản phẩm do chủ cửa hàng đăng, rồi chọn **Chat với người bán**. Chủ cửa hàng đăng nhập tài khoản quản trị Web hoặc Desktop và mở **Tin nhắn** / **Tin nhắn tư vấn** để trả lời. Mỗi cuộc trò chuyện gắn với một sản phẩm; lịch sử được lưu trong `data/products.db`, tin nhắn mới truyền trực tiếp qua WebSocket và hiện cho hai bên đang mở hội thoại.
+Người mua đăng nhập, mở sản phẩm do chủ cửa hàng đăng, rồi chọn **Chat với người bán**. Chủ cửa hàng đăng nhập tài khoản quản trị Web hoặc Desktop và mở **Tin nhắn** / **Tin nhắn tư vấn** để trả lời. Mỗi cuộc trò chuyện gắn với một sản phẩm; lịch sử được lưu trong database MySQL/MariaDB, tin nhắn mới truyền trực tiếp qua WebSocket và hiện cho hai bên đang mở hội thoại.
 
 Desktop cần cài thêm thư viện WebSocket client; cài bằng `python -m pip install -r requirements-desktop.txt` (hoặc `requirements.txt`). Để chat trực tiếp giữa các máy, API phải đang chạy trên máy chủ và các máy khách trỏ đến cùng API. Lệnh chạy API mặc định mở một worker, phù hợp với bộ quản lý kết nối chat hiện tại.
 
@@ -129,7 +134,7 @@ Nhập mật khẩu tài khoản quản trị khi được hỏi. Nếu API ở 
 python tools/import_products.py catalog-import/products.csv --api http://192.168.1.25:8000/api --email admin@local.test
 ```
 
-Công cụ tải từng ảnh lên API và tiếp tục các dòng còn lại nếu một dòng lỗi; cuối cùng sẽ báo số dòng thành công/thất bại. Ảnh sản phẩm được lưu trên máy chủ và tạo vector đặc trưng để dùng tìm kiếm bằng AI. Nên chuẩn hóa ảnh vuông, đủ sáng, nền gọn; chọn ảnh đúng sản phẩm và danh mục. Hãy sao lưu `data/products.db` cùng `data/uploads/products/`.
+Công cụ tải từng ảnh lên API và tiếp tục các dòng còn lại nếu một dòng lỗi; cuối cùng sẽ báo số dòng thành công/thất bại. Ảnh sản phẩm được lưu trên máy chủ và tạo vector đặc trưng để dùng tìm kiếm bằng AI. Nên chuẩn hóa ảnh vuông, đủ sáng, nền gọn; chọn ảnh đúng sản phẩm và danh mục. Hãy sao lưu database MySQL/MariaDB cùng `data/uploads/products/`.
 
 ## Tìm sản phẩm bằng ảnh trực tiếp
 

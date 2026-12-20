@@ -6,8 +6,9 @@ import hmac
 import json
 import re
 import secrets
-import sqlite3
 import time
+
+import pymysql
 
 from fastapi import Depends, Header, HTTPException
 
@@ -61,16 +62,16 @@ class AuthService:
             raise HTTPException(422, "Email hoặc họ tên không hợp lệ")
         try:
             with self.db.connect() as conn:
-                cur = conn.execute("INSERT INTO users(email,full_name,password_hash,role) VALUES(?,?,?,'customer')", (email, body.full_name.strip(), self.hash_password(body.password)))
+                cur = conn.execute("INSERT INTO users(email,full_name,password_hash,role) VALUES(%s,%s,%s,'customer')", (email, body.full_name.strip(), self.hash_password(body.password)))
                 user_id = cur.lastrowid
-        except sqlite3.IntegrityError as exc:
+        except pymysql.err.IntegrityError as exc:
             raise HTTPException(409, "Email này đã được đăng ký") from exc
         user = self.db.user_payload(user_id)
         return {"access_token": self.create_token(user), "token_type": "bearer", "user": user}
 
     def login(self, body):
         with self.db.connect() as conn:
-            row = conn.execute("SELECT id,email,full_name,role,password_hash FROM users WHERE email=? COLLATE NOCASE", (body.email.strip(),)).fetchone()
+            row = conn.execute("SELECT id,email,full_name,role,password_hash FROM users WHERE email=%s", (body.email.strip(),)).fetchone()
         if not row or not self.verify_password(body.password, row["password_hash"]):
             raise HTTPException(401, "Email hoặc mật khẩu không đúng")
         user = self.db.user_payload(row["id"])

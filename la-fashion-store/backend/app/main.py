@@ -35,18 +35,17 @@ app.include_router(image_search.router)
 
 @app.on_event("startup")
 def startup():
-    with database.connect():
-        pass
+    database.initialize()
     admin_email, admin_password = os.getenv("ADMIN_EMAIL"), os.getenv("ADMIN_PASSWORD")
     if admin_email and admin_password:
         with database.connect() as conn:
-            conn.execute("UPDATE users SET role='customer' WHERE role='admin' AND email<>? COLLATE NOCASE", (admin_email.strip(),))
-            existing = conn.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE", (admin_email.strip(),)).fetchone()
+            conn.execute("UPDATE users SET role='customer' WHERE role='admin' AND email<>%s", (admin_email.strip(),))
+            existing = conn.execute("SELECT id FROM users WHERE email=%s", (admin_email.strip(),)).fetchone()
             if not existing:
-                conn.execute("INSERT INTO users(email,full_name,password_hash,role) VALUES(?,?,?,'admin')", (admin_email.strip().lower(), "Quản trị viên", auth_service.hash_password(admin_password)))
-            admin = conn.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE", (admin_email.strip(),)).fetchone()
+                conn.execute("INSERT INTO users(email,full_name,password_hash,role) VALUES(%s,%s,%s,'admin')", (admin_email.strip().lower(), "Quản trị viên", auth_service.hash_password(admin_password)))
+            admin = conn.execute("SELECT id FROM users WHERE email=%s", (admin_email.strip(),)).fetchone()
             if admin:
-                conn.execute("UPDATE products SET seller_id=? WHERE seller_id IS NULL OR seller_id!=?", (admin["id"], admin["id"]))
+                conn.execute("UPDATE products SET seller_id=%s WHERE seller_id IS NULL OR seller_id!=%s", (admin["id"], admin["id"]))
     image_search_service.load()
 
 

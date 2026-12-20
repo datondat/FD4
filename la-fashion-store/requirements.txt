@@ -6,3 +6,5 @@ fastapi>=0.110
 uvicorn[standard]>=0.27
 python-multipart>=0.0.9
 websocket-client>=1.7
+pymysql>=1.1
+python-dotenv>=1.0

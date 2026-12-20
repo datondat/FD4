@@ -1,32 +1,37 @@
-# Triển khai LA Fashion lên Railway
+# Triển khai LA Fashion Store trên Railway
 
-Cấu hình này chạy Web và FastAPI trên cùng một domain HTTPS, đồng thời giữ SQLite và ảnh sản phẩm trong persistent volume. Dùng gói trả phí luôn hoạt động; gói miễn phí có thể ngủ khi không có lưu lượng.
+Phiên bản hiện tại dùng MySQL/MariaDB, nên Railway service phải trỏ tới một máy chủ MySQL/MariaDB có thể truy cập từ ứng dụng. XAMPP chạy trên máy cá nhân phù hợp để phát triển trong LAN; Railway thường không thể kết nối tới XAMPP qua `localhost` hoặc địa chỉ IP nội bộ. Không mở MySQL XAMPP trực tiếp ra Internet. Hãy dùng MySQL service được quản lý hoặc máy chủ riêng có firewall và TLS phù hợp.
 
-## Tạo dịch vụ
+## Cấu hình ứng dụng
 
-1. Đưa thư mục dự án này lên một Git repository riêng. Chọn thư mục có `Dockerfile` làm Root Directory khi tạo Railway service.
-2. Railway sẽ build image từ `Dockerfile`. Ứng dụng đọc cổng từ biến `PORT` của Railway.
-3. Trong service, tạo và gắn Volume tại đường dẫn chính xác `/app/persist`. SQLite được ghi vào `/app/persist/products.db`; ảnh người bán được ghi vào `/app/persist/uploads/products`.
-4. Chọn một replica vì SQLite và volume cục bộ của dịch vụ này dùng chung trong một instance.
-5. Dùng gói trả phí không sleep và bật public networking để lấy domain HTTPS.
+1. Đẩy thư mục dự án lên Git và tạo Railway service, chọn thư mục có `Dockerfile` làm Root Directory.
+2. Cấp cho ứng dụng các biến môi trường kết nối MySQL/MariaDB. Tạo trước database rỗng với charset `utf8mb4`; API tự tạo các bảng khi khởi động.
+3. Gắn Railway Volume tại `/app/persist` để lưu ảnh sản phẩm trong các lần deploy.
+4. Đặt health check path là `/api/health`, bật public networking và dùng domain HTTPS.
 
-## Biến môi trường cần đặt
+## Biến môi trường
 
 ```text
-AUTH_SECRET=<chuỗi ngẫu nhiên dài, riêng cho ứng dụng>
-ADMIN_EMAIL=<email quản trị>
-ADMIN_PASSWORD=<mật khẩu quản trị mạnh>
+DB_HOST=<hostname-mysql>
+DB_PORT=3306
+DB_NAME=<ten-database>
+DB_USER=<tai-khoan-ung-dung>
+DB_PASSWORD=<mat-khau>
+AUTH_SECRET=<chuoi-ngau-nhien-dai-va-rieng>
+ADMIN_EMAIL=<email-quan-tri>
+ADMIN_PASSWORD=<mat-khau-quan-tri-manh>
 SEPAY_ENV=sandbox
-SEPAY_MERCHANT_ID=<merchant ID sandbox>
-SEPAY_SECRET_KEY=<secret key sandbox>
-SEPAY_IPN_SECRET=<secret tự đặt giống cấu hình IPN SePay>
+SEPAY_MERCHANT_ID=<merchant-id-sandbox>
+SEPAY_SECRET_KEY=<secret-key-sandbox>
+SEPAY_IPN_SECRET=<secret-tu-dat-giong-cau-hinh-ipn>
 STORE_PUBLIC_URL=https://<domain-cua-ban>
+STORE_UPLOAD_DIR=/app/persist/uploads/products
 ```
 
-`STORE_DB` và `STORE_UPLOAD_DIR` đã có giá trị mặc định trong Dockerfile. Chỉ thay chúng nếu mount volume ở đường dẫn khác. Railway tạo tài khoản quản trị lần đầu khi khởi động, vì vậy hãy đặt `ADMIN_EMAIL` và `ADMIN_PASSWORD` trước lần chạy đầu.
+Không dùng `root` cho database production. Tạo tài khoản riêng chỉ có quyền trên database của ứng dụng. Đặt các biến trước lần chạy đầu để API tạo tài khoản quản trị. Ứng dụng không tự nạp file `.env`.
 
-Đặt health check path là `/api/health`. Mở domain HTTPS để dùng Web; Desktop trên máy khác cấu hình API theo dạng `https://<domain>/api`. Trong SePay cấu hình IPN URL `https://<domain>/api/payments/sepay/ipn` và cùng secret với `SEPAY_IPN_SECRET`. Chỉ chuyển `SEPAY_ENV` sang `production` sau khi kiểm thử sandbox và đã thay đúng cặp key live.
+Trong SePay cấu hình IPN URL `https://<domain>/api/payments/sepay/ipn` và cùng secret với `SEPAY_IPN_SECRET`. Chỉ chuyển `SEPAY_ENV` sang `production` sau khi kiểm thử sandbox và thay đúng cặp key live.
 
 ## Lưu ý dữ liệu
 
-Persistent volume giữ dữ liệu qua lần deploy/khởi động lại, nhưng vẫn cần sao lưu định kỳ. Cấu hình SQLite một replica phù hợp cho demo và lưu lượng nhỏ. Nếu sau này cần nhiều replica hoặc tải đồng thời cao, cần nâng cấp code sang PostgreSQL được quản lý và chuyển ảnh sang object storage; chỉ thêm database trên trang host chưa đủ để ứng dụng tự chuyển đổi.
+Railway Volume chỉ giữ ảnh tải lên; dữ liệu danh mục, tài khoản, đơn hàng, đánh giá, chat và thanh toán được lưu trên MySQL/MariaDB đã cấu hình. Sao lưu database và thư mục ảnh riêng. Nếu muốn mọi dịch vụ chạy trong Railway, hãy dùng dịch vụ MySQL có private networking hoặc một máy chủ MySQL tương thích mà Railway có thể kết nối.

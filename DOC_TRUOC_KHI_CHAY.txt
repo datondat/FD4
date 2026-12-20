@@ -1,0 +1,9 @@
+LA FASHION STORE - GÓI DỰ ÁN HOÀN CHỈNH
+
+1) Giải nén toàn bộ ZIP.
+2) Mở thư mục la-fashion-store trong PyCharm.
+3) Đọc HUONG_DAN_CHAY_DEMO.md. Bật XAMPP MySQL (port 3307), import database/xampp_create_database.sql.
+4) Sao chép .env.example thành .env, kiểm tra DB_PORT=3307, rồi cài requirements.txt.
+5) Chạy API/Web, sau đó nạp sample_data/products.csv theo hướng dẫn.
+
+Gói gồm mã nguồn Web/Desktop/API, mô hình AI, bộ dữ liệu gốc dạng ZIP để huấn luyện lại, SQL XAMPP, 30 sản phẩm/ảnh demo, hướng dẫn và báo cáo DOCX. Không chứa file .env bí mật cá nhân.

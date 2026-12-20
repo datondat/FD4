@@ -52,12 +52,12 @@ Do mất cân bằng, mô hình dùng trọng số lớp trong hàm mất mát. 
 Web Client ─┐
             ├── REST API (FastAPI) ── CNN classifier
 Desktop ở máy khác ─┘     │
-                           └── SQLite product catalog
+                           └── MySQL/MariaDB product catalog (XAMPP)
 ```
 
 Backend chia trách nhiệm giữa `Database`, `AuthService`, `StoreService` và `ImageSearchService`; router tách API theo tính năng, còn `main.py` ghép ứng dụng. Desktop có entry point `app.py`; `main_window.py` chỉ ghép giao diện và controller. `AccountController`, `ProductController`, `OrderController` xử lý nghiệp vụ theo từng chức năng; các view sản phẩm/đơn hàng/tìm kiếm ảnh nằm riêng. Web dùng `ApiClient`, `AuthManager`, `ProductCatalog`, `ReviewManager`, `SellerPortal`.
 
-Luồng tìm kiếm ảnh trực tiếp: Client gửi ảnh multipart → API tiền xử lý ảnh và suy luận CNN → mô hình trả lớp dự đoán, xác suất và vector 128 chiều → API lấy ảnh sản phẩm thuộc 3 lớp ứng viên, so cosine giữa các vector, kết hợp xác suất lớp, xếp hạng và trả kết quả cùng thời gian xử lý. Vector ảnh sản phẩm được tạo lúc người bán đăng ảnh và lưu trong SQLite để truy vấn tiếp theo không phải tính lại. API bind lên giao diện mạng của máy chủ; Web/Desktop trên máy khách truy cập API bằng IP LAN. SQLite `data/products.db` chỉ nằm trên máy chủ nên các client cùng dùng một nguồn dữ liệu. API dùng truy vấn SQLite tham số hóa, mật khẩu băm PBKDF2-HMAC-SHA256, access token HMAC hết hạn sau 24 giờ, và giới hạn ảnh tải lên tối đa 8 MB. Tài khoản đăng ký có thể chọn người mua hoặc người bán; quản trị viên được tạo từ biến môi trường khi khởi chạy lần đầu.
+Luồng tìm kiếm ảnh trực tiếp: Client gửi ảnh multipart → API tiền xử lý ảnh và suy luận CNN → mô hình trả lớp dự đoán, xác suất và vector 128 chiều → API lấy ảnh sản phẩm thuộc 3 lớp ứng viên, so cosine giữa các vector, kết hợp xác suất lớp, xếp hạng và trả kết quả cùng thời gian xử lý. Vector ảnh sản phẩm được tạo lúc người bán đăng ảnh và lưu trong MySQL/MariaDB để truy vấn tiếp theo không phải tính lại. API bind lên giao diện mạng của máy chủ; Web/Desktop trên máy khách truy cập API bằng IP LAN. Database `la_fashion_store` trên XAMPP của máy chủ là nguồn dữ liệu dùng chung. API dùng truy vấn tham số hóa, mật khẩu băm PBKDF2-HMAC-SHA256, access token HMAC hết hạn sau 24 giờ, và giới hạn ảnh tải lên tối đa 8 MB. Tài khoản đăng ký có thể chọn người mua hoặc người bán; quản trị viên được tạo từ biến môi trường khi khởi chạy lần đầu.
 
 Tài khoản đăng ký có thể chọn người mua hoặc người bán; hồ sơ cửa hàng được lưu riêng, quản trị viên được tạo từ biến môi trường. Ảnh sản phẩm được chuẩn hóa và lưu trên máy chủ trong `data/uploads/products/`.
 
@@ -115,7 +115,7 @@ python ai\train.py --epochs 20 --batch-size 256 --seed 42
 ```
 
 
-Trên máy chủ, khởi động API và Web sau khi đặt `ADMIN_EMAIL`, `ADMIN_PASSWORD` và `AUTH_SECRET` như trong README. Dịch vụ bind lên `0.0.0.0`; SQLite `data/products.db` là nguồn dữ liệu dùng chung. Nếu cần, cho phép TCP 8000 và 5173 trong Windows Firewall với profile Private.
+Trên máy chủ, bật MySQL trong XAMPP, tạo database `la_fashion_store`, rồi khởi động API và Web sau khi đặt `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` và `AUTH_SECRET` như trong README. Dịch vụ bind lên `0.0.0.0`; MySQL/MariaDB của XAMPP là nguồn dữ liệu dùng chung. Nếu cần, cho phép TCP 8000 và 5173 trong Windows Firewall với profile Private.
 
 Trên máy khách cùng LAN, mở Web tại `http://<IP-máy-chủ>:5173`; Web gọi API trên cùng IP. Để chạy Desktop trên máy khách, cài `requirements-desktop.txt`, mở `start_desktop.bat`, bấm **Máy chủ** và nhập `http://<IP-máy-chủ>:8000/api`. Địa chỉ được lưu riêng trên từng máy.
 ## 7. Giới hạn và công việc còn lại

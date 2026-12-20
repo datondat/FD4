@@ -3,11 +3,21 @@ from dataclasses import dataclass
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
+
 
 @dataclass(frozen=True)
 class Settings:
-    root: Path = Path(__file__).resolve().parents[2]
-    db_path: Path = Path(os.getenv("STORE_DB", Path(__file__).resolve().parents[2] / "data" / "products.db"))
+    root: Path = PROJECT_ROOT
+    db_host: str = os.getenv("DB_HOST", "127.0.0.1")
+    db_port: int = int(os.getenv("DB_PORT", "3307"))
+    db_name: str = os.getenv("DB_NAME", "la_fashion_store")
+    db_user: str = os.getenv("DB_USER", "root")
+    db_password: str = os.getenv("DB_PASSWORD", "")
     upload_dir: Path = Path(os.getenv("STORE_UPLOAD_DIR", Path(__file__).resolve().parents[2] / "data" / "uploads" / "products"))
     model_path: Path = Path(os.getenv("MODEL_PATH", Path(__file__).resolve().parents[2] / "ai" / "artifacts" / "fashion_cnn.pt"))
     max_image_bytes: int = 8 * 1024 * 1024

@@ -25,7 +25,7 @@ def list_orders(user: dict = Depends(current_user)):
 def retry_payment(order_id: int, user: dict = Depends(current_user)):
     payment_service.ensure_configured()
     with store_service.db.connect() as conn:
-        row = conn.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
+        row = conn.execute("SELECT * FROM orders WHERE id=%s", (order_id,)).fetchone()
     if not row or (user["role"] != "admin" and row["user_id"] != user["id"]):
         raise HTTPException(404, "Không tìm thấy đơn hàng")
     order = dict(row)

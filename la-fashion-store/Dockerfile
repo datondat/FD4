@@ -13,7 +13,6 @@ COPY ai ./ai
 COPY backend ./backend
 COPY web ./web
 
-ENV STORE_DB=/app/persist/products.db \
-    STORE_UPLOAD_DIR=/app/persist/uploads/products
+ENV STORE_UPLOAD_DIR=/app/persist/uploads/products
 EXPOSE 8000
 CMD ["sh", "-c", "python -m uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

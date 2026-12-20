@@ -63,7 +63,7 @@ class PaymentService:
         fields["signature"]=self._signature(fields,os.environ["SEPAY_SECRET_KEY"])
         action="https://pay-sandbox.sepay.vn/v1/checkout/init" if self.environment()=="sandbox" else "https://pay.sepay.vn/v1/checkout/init"
         with database.connect() as conn:
-            conn.execute("UPDATE orders SET payment_invoice=?,payment_status='unpaid',payment_method='sepay' WHERE id=?",(invoice,order["id"]))
+            conn.execute("UPDATE orders SET payment_invoice=%s,payment_status='unpaid',payment_method='sepay' WHERE id=%s",(invoice,order["id"]))
         return {"provider":"sepay","action":action,"fields":fields,"invoice":invoice}
 
     def receive_ipn(self, payload, secret_header):
@@ -87,7 +87,7 @@ class PaymentService:
         tx=transaction
         event_id=str(tx.get("id") or tx.get("transaction_id") or data.get("id") or f"{invoice}:{payload.get('timestamp','')}")
         with database.connect() as conn:
-            order=conn.execute("SELECT id,total,payment_status FROM orders WHERE payment_invoice=?",(invoice,)).fetchone()
+            order=conn.execute("SELECT id,total,payment_status FROM orders WHERE payment_invoice=%s",(invoice,)).fetchone()
             if not order:
                 raise HTTPException(404,"Không tìm thấy đơn hàng thanh toán")
             expected_amount=Decimal(str(order["total"])).quantize(Decimal("0.01"))
@@ -96,11 +96,11 @@ class PaymentService:
             transaction_amount=tx.get("transaction_amount")
             if transaction_amount is not None and Decimal(str(transaction_amount)).quantize(Decimal("0.01"))!=expected_amount:
                 raise HTTPException(400,"Số tiền giao dịch không khớp đơn hàng")
-            if conn.execute("SELECT 1 FROM payment_events WHERE provider_event_id=?",(event_id,)).fetchone():
+            if conn.execute("SELECT 1 FROM payment_events WHERE provider_event_id=%s",(event_id,)).fetchone():
                 return {"success":True,"duplicate":True}
-            conn.execute("INSERT INTO payment_events(provider,provider_event_id,order_id) VALUES('sepay',?,?)",(event_id,order["id"]))
+            conn.execute("INSERT INTO payment_events(provider,provider_event_id,order_id) VALUES('sepay',%s,%s)",(event_id,order["id"]))
             if order["payment_status"]!="paid":
-                conn.execute("UPDATE orders SET payment_status='paid',payment_reference=?,paid_at=CURRENT_TIMESTAMP WHERE id=?",(str(tx.get("transaction_id") or tx.get("id") or ""),order["id"]))
+                conn.execute("UPDATE orders SET payment_status='paid',payment_reference=%s,paid_at=CURRENT_TIMESTAMP WHERE id=%s",(str(tx.get("transaction_id") or tx.get("id") or ""),order["id"]))
         return {"success":True}
 
 

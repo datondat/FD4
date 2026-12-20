@@ -25,9 +25,9 @@ class StoreService:
             raise HTTPException(400, "category_id phải nằm trong khoảng 0–9")
         clauses, params = [], []
         if category_id is not None:
-            clauses.append("p.category_id=?"); params.append(category_id)
+            clauses.append("p.category_id=%s"); params.append(category_id)
         if q:
-            clauses.append("(p.name LIKE ? OR p.description LIKE ?)"); params.extend((f"%{q}%", f"%{q}%"))
+            clauses.append("(p.name LIKE %s OR p.description LIKE %s)"); params.extend((f"%{q}%", f"%{q}%"))
         where = "WHERE " + " AND ".join(clauses) if clauses else ""
         return self.db.list_products(where, params, min(max(limit, 1), 200), max(offset, 0))
 
@@ -35,32 +35,32 @@ class StoreService:
         url = image_url if image_url is not None else item.image_url
         owner = user["id"] if user.get("is_seller") or user["role"] == "admin" else None
         with self.db.connect() as conn:
-            cur = conn.execute("INSERT INTO products(name,category_id,price,description,image_url,stock,seller_id,image_embedding) VALUES(?,?,?,?,?,?,?,?)", (item.name, item.category_id, item.price, item.description, url, item.stock, owner, json.dumps(embedding) if embedding is not None else ""))
-            row = conn.execute("SELECT * FROM products WHERE id=?", (cur.lastrowid,)).fetchone()
+            cur = conn.execute("INSERT INTO products(name,category_id,price,description,image_url,stock,seller_id,image_embedding) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)", (item.name, item.category_id, item.price, item.description, url, item.stock, owner, json.dumps(embedding) if embedding is not None else ""))
+            row = conn.execute("SELECT * FROM products WHERE id=%s", (cur.lastrowid,)).fetchone()
         return self.db.serialize_product(row)
 
     def update_product(self, product_id, item, user):
         with self.db.connect() as conn:
-            owner = conn.execute("SELECT seller_id FROM products WHERE id=?", (product_id,)).fetchone()
+            owner = conn.execute("SELECT seller_id FROM products WHERE id=%s", (product_id,)).fetchone()
             if not owner:
                 raise HTTPException(404, "Không tìm thấy sản phẩm")
             if user["role"] != "admin" and owner["seller_id"] != user["id"]:
                 raise HTTPException(403, "Bạn chỉ có thể sửa sản phẩm của cửa hàng mình")
-            conn.execute("UPDATE products SET name=?,category_id=?,price=?,description=?,image_url=?,stock=?,image_embedding='' WHERE id=?", (item.name, item.category_id, item.price, item.description, item.image_url, item.stock, product_id))
-            row = conn.execute("SELECT * FROM products WHERE id=?", (product_id,)).fetchone()
+            conn.execute("UPDATE products SET name=%s,category_id=%s,price=%s,description=%s,image_url=%s,stock=%s,image_embedding='' WHERE id=%s", (item.name, item.category_id, item.price, item.description, item.image_url, item.stock, product_id))
+            row = conn.execute("SELECT * FROM products WHERE id=%s", (product_id,)).fetchone()
         return self.db.serialize_product(row)
 
     def delete_product(self, product_id, user):
         with self.db.connect() as conn:
-            owner = conn.execute("SELECT seller_id FROM products WHERE id=?", (product_id,)).fetchone()
+            owner = conn.execute("SELECT seller_id FROM products WHERE id=%s", (product_id,)).fetchone()
             if not owner:
                 raise HTTPException(404, "Không tìm thấy sản phẩm")
             if user["role"] != "admin" and owner["seller_id"] != user["id"]:
                 raise HTTPException(403, "Bạn chỉ có thể xóa sản phẩm của cửa hàng mình")
-            conn.execute("DELETE FROM products WHERE id=?", (product_id,))
+            conn.execute("DELETE FROM products WHERE id=%s", (product_id,))
 
     def seller_products(self, user):
-        where, params = ("", ()) if user["role"] == "admin" else ("WHERE p.seller_id=?", (user["id"],))
+        where, params = ("", ()) if user["role"] == "admin" else ("WHERE p.seller_id=%s", (user["id"],))
         return self.db.list_products(where, params)
 
     async def create_product_with_image(self, form, image, user):
@@ -86,7 +86,7 @@ class StoreService:
     def find_similar_products(self, top_predictions, query_embedding, encoder=None, limit=200):
         candidates = top_predictions[:3]
         ids = [int(item["label"]) for item in candidates]
-        placeholders = ",".join("?" for _ in ids)
+        placeholders = ",".join("%s" for _ in ids)
         products = self.db.list_products(f"WHERE p.category_id IN ({placeholders})", ids, limit=limit, include_embedding=True)
         class_confidence = {int(item["label"]): float(item["confidence"]) for item in candidates}
         query_vector = np.asarray(query_embedding, dtype=np.float32)
@@ -102,7 +102,7 @@ class StoreService:
                         with Image.open(image_path) as product_image:
                             raw_embedding = json.dumps(encoder(product_image))
                         with self.db.connect() as conn:
-                            conn.execute("UPDATE products SET image_embedding=? WHERE id=? AND image_embedding=''", (raw_embedding, product["id"]))
+                            conn.execute("UPDATE products SET image_embedding=%s WHERE id=%s AND image_embedding=''", (raw_embedding, product["id"]))
                     except (OSError, UnidentifiedImageError):
                         raw_embedding = ""
                 candidate = np.asarray(json.loads(raw_embedding or "[]"), dtype=np.float32)
@@ -118,34 +118,34 @@ class StoreService:
 
     def reviews(self, product_id):
         with self.db.connect() as conn:
-            if not conn.execute("SELECT 1 FROM products WHERE id=?", (product_id,)).fetchone():
+            if not conn.execute("SELECT 1 FROM products WHERE id=%s", (product_id,)).fetchone():
                 raise HTTPException(404, "Không tìm thấy sản phẩm")
-            rows = conn.execute("SELECT r.id,r.product_id,r.rating,r.comment,r.seller_reply,r.created_at,r.seller_replied_at,u.full_name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.product_id=? ORDER BY r.id DESC", (product_id,)).fetchall()
+            rows = conn.execute("SELECT r.id,r.product_id,r.rating,r.comment,r.seller_reply,r.created_at,r.seller_replied_at,u.full_name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.product_id=%s ORDER BY r.id DESC", (product_id,)).fetchall()
         return [dict(row) for row in rows]
 
     def save_review(self, product_id, body, user):
         if user.get("is_seller") or user["role"] == "admin":
             raise HTTPException(403, "Chỉ tài khoản người mua có thể đánh giá")
         with self.db.connect() as conn:
-            if not conn.execute("SELECT 1 FROM products WHERE id=?", (product_id,)).fetchone():
+            if not conn.execute("SELECT 1 FROM products WHERE id=%s", (product_id,)).fetchone():
                 raise HTTPException(404, "Không tìm thấy sản phẩm")
-            conn.execute("INSERT INTO reviews(product_id,user_id,rating,comment) VALUES(?,?,?,?) ON CONFLICT(product_id,user_id) DO UPDATE SET rating=excluded.rating,comment=excluded.comment,created_at=CURRENT_TIMESTAMP", (product_id, user["id"], body.rating, body.comment.strip()))
-            row = conn.execute("SELECT id FROM reviews WHERE product_id=? AND user_id=?", (product_id, user["id"])).fetchone()
+            conn.execute("INSERT INTO reviews(product_id,user_id,rating,comment) VALUES(%s,%s,%s,%s) ON DUPLICATE KEY UPDATE rating=VALUES(rating),comment=VALUES(comment),created_at=CURRENT_TIMESTAMP", (product_id, user["id"], body.rating, body.comment.strip()))
+            row = conn.execute("SELECT id FROM reviews WHERE product_id=%s AND user_id=%s", (product_id, user["id"])).fetchone()
             return self._review_payload(conn, row["id"])
 
     def reply_review(self, review_id, body, user):
         with self.db.connect() as conn:
-            row = conn.execute("SELECT r.product_id,p.seller_id FROM reviews r JOIN products p ON p.id=r.product_id WHERE r.id=?", (review_id,)).fetchone()
+            row = conn.execute("SELECT r.product_id,p.seller_id FROM reviews r JOIN products p ON p.id=r.product_id WHERE r.id=%s", (review_id,)).fetchone()
             if not row:
                 raise HTTPException(404, "Không tìm thấy đánh giá")
             if user["role"] != "admin" and row["seller_id"] != user["id"]:
                 raise HTTPException(403, "Bạn chỉ có thể phản hồi đánh giá sản phẩm của cửa hàng mình")
-            conn.execute("UPDATE reviews SET seller_reply=?,seller_replied_at=CURRENT_TIMESTAMP WHERE id=?", (body.seller_reply.strip(), review_id))
+            conn.execute("UPDATE reviews SET seller_reply=%s,seller_replied_at=CURRENT_TIMESTAMP WHERE id=%s", (body.seller_reply.strip(), review_id))
             return self._review_payload(conn, review_id)
 
     @staticmethod
     def _review_payload(conn, review_id):
-        row = conn.execute("SELECT r.*,u.full_name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.id=?", (review_id,)).fetchone()
+        row = conn.execute("SELECT r.*,u.full_name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.id=%s", (review_id,)).fetchone()
         return dict(row)
 
     def checkout(self, body, user):
@@ -155,7 +155,7 @@ class StoreService:
         with self.db.connect() as conn:
             products, total = [], 0.0
             for product_id, quantity in quantities.items():
-                row = conn.execute("SELECT id,name,price,stock FROM products WHERE id=?", (product_id,)).fetchone()
+                row = conn.execute("SELECT id,name,price,stock FROM products WHERE id=%s", (product_id,)).fetchone()
                 if not row:
                     raise HTTPException(404, f"Không tìm thấy sản phẩm mã {product_id}")
                 if row["stock"] < quantity:
@@ -163,11 +163,11 @@ class StoreService:
                 products.append((row, quantity)); total += row["price"] * quantity
             if total <= 0:
                 raise HTTPException(422, "Tổng tiền đơn hàng phải lớn hơn 0")
-            cur = conn.execute("INSERT INTO orders(user_id,shipping_address,phone,total,status,payment_status) VALUES(?,?,?,?,'pending','unpaid')", (user["id"], body.shipping_address.strip(), body.phone.strip(), total))
+            cur = conn.execute("INSERT INTO orders(user_id,shipping_address,phone,total,status,payment_status) VALUES(%s,%s,%s,%s,'pending','unpaid')", (user["id"], body.shipping_address.strip(), body.phone.strip(), total))
             order_id = cur.lastrowid
             for row, quantity in products:
-                conn.execute("UPDATE products SET stock=stock-? WHERE id=?", (quantity, row["id"]))
-                conn.execute("INSERT INTO order_items(order_id,product_id,product_name,quantity,unit_price) VALUES(?,?,?,?,?)", (order_id, row["id"], row["name"], quantity, row["price"]))
+                conn.execute("UPDATE products SET stock=stock-%s WHERE id=%s", (quantity, row["id"]))
+                conn.execute("INSERT INTO order_items(order_id,product_id,product_name,quantity,unit_price) VALUES(%s,%s,%s,%s,%s)", (order_id, row["id"], row["name"], quantity, row["price"]))
         return {"id": order_id, "total": total, "status": "pending", "payment_status": "unpaid", "items": len(products)}
 
     def orders(self, user):
@@ -175,11 +175,11 @@ class StoreService:
             if user["role"] == "admin":
                 rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
             else:
-                rows = conn.execute("SELECT * FROM orders WHERE user_id=? ORDER BY id DESC", (user["id"],)).fetchall()
+                rows = conn.execute("SELECT * FROM orders WHERE user_id=%s ORDER BY id DESC", (user["id"],)).fetchall()
             result = []
             for row in rows:
                 item = dict(row)
-                item["items"] = [dict(line) for line in conn.execute("SELECT product_name,quantity,unit_price FROM order_items WHERE order_id=?", (row["id"],)).fetchall()]
+                item["items"] = [dict(line) for line in conn.execute("SELECT product_name,quantity,unit_price FROM order_items WHERE order_id=%s", (row["id"],)).fetchall()]
                 result.append(item)
         return result
 

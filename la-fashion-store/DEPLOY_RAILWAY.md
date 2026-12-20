@@ -33,6 +33,10 @@ Không dùng `root` cho database production. Tạo tài khoản riêng chỉ có
 
 Trong SePay cấu hình IPN URL `https://<domain>/api/payments/sepay/ipn` và cùng secret với `SEPAY_IPN_SECRET`. Chỉ chuyển `SEPAY_ENV` sang `production` sau khi kiểm thử sandbox và thay đúng cặp key live.
 
+### Khi tạo đơn hàng báo 503
+
+Trong **service API FD4 → Variables**, cần có `SEPAY_MERCHANT_ID`, `SEPAY_SECRET_KEY` và `SEPAY_IPN_SECRET`. Hai biến đầu lấy từ thông tin tích hợp SePay và phải cùng môi trường với `SEPAY_ENV`; biến `SEPAY_IPN_SECRET` là secret để xác thực IPN, không phải URL. `STORE_PUBLIC_URL` phải là `https://shop.beossss.id.vn` khi dùng domain này. Sau khi lưu biến, deploy lại API rồi thử tạo đơn mới.
+
 ## Lưu ý dữ liệu
 
 Railway Volume chỉ giữ ảnh tải lên; dữ liệu danh mục, tài khoản, đơn hàng, đánh giá, chat và thanh toán được lưu trên MySQL/MariaDB đã cấu hình. Volume mới không tự khôi phục ảnh cũ đã mất khỏi filesystem tạm. Sau khi gắn Volume, người bán/quản trị mở Kênh người bán → **Thay ảnh sản phẩm** để tải lại ảnh cho các sản phẩm cũ. Ảnh tải lên sau đó sẽ còn nguyên qua các lần deploy. Sao lưu database và thư mục ảnh riêng. Nếu muốn mọi dịch vụ chạy trong Railway, hãy dùng dịch vụ MySQL có private networking hoặc một máy chủ MySQL tương thích mà Railway có thể kết nối.

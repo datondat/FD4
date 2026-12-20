@@ -7,9 +7,11 @@ export class ChatManager {
     this.socket = null;
     this.ready = false;
     this.minimized = false;
+    this.minimizedInbox = false;
     document.getElementById("chatBtn").onclick = () => this.openInbox();
     document.getElementById("chatClose").onclick = () => this.closeChat();
     document.getElementById("chatMinimize").onclick = () => this.minimizeChat();
+    document.getElementById("chatInboxMinimize").onclick = () => this.minimizeInbox();
     document.getElementById("chatRestore").onclick = () => this.restoreChat();
     document.getElementById("chatDialog").addEventListener("cancel", (event) => {
       event.preventDefault();
@@ -34,6 +36,11 @@ export class ChatManager {
   async openInbox() {
     if (!this.auth.user) return this.auth.show("login");
     try {
+      this.closeSocket();
+      document.getElementById("chatDialog").close();
+      document.getElementById("chatRestore").hidden = true;
+      this.minimized = false;
+      this.minimizedInbox = false;
       const rows = await this.api.request("/chat/conversations", {token: this.auth.token});
       const host = document.getElementById("chatInboxList");
       host.replaceChildren();
@@ -58,6 +65,7 @@ export class ChatManager {
         host.append(button);
       }
       document.getElementById("chatInboxDialog").showModal();
+      this.minimizedInbox = false;
     } catch (error) { this.notify(error.message || "Không tải được tin nhắn."); }
   }
 
@@ -66,6 +74,7 @@ export class ChatManager {
     const dialog = document.getElementById("chatDialog");
     dialog.close();
     this.minimized = false;
+    this.minimizedInbox = false;
     document.getElementById("chatRestore").hidden = true;
     document.getElementById("chatUnread").hidden = true;
     const other = this.auth.user.id === conversation.buyer_id ? conversation.seller_name : conversation.buyer_name;
@@ -146,10 +155,27 @@ export class ChatManager {
     if (!dialog.open) return;
     dialog.close();
     this.minimized = true;
+    this.minimizedInbox = false;
+    document.getElementById("chatRestore").hidden = false;
+  }
+
+  minimizeInbox() {
+    const dialog = document.getElementById("chatInboxDialog");
+    if (!dialog.open) return;
+    dialog.close();
+    this.minimizedInbox = true;
+    this.minimized = true;
     document.getElementById("chatRestore").hidden = false;
   }
 
   restoreChat() {
+    if (this.minimizedInbox) {
+      document.getElementById("chatInboxDialog").showModal();
+      this.minimizedInbox = false;
+      this.minimized = false;
+      document.getElementById("chatRestore").hidden = true;
+      return;
+    }
     const dialog = document.getElementById("chatDialog");
     if (!dialog.dataset.conversationId) return;
     dialog.show();

@@ -13,6 +13,7 @@
 #chatDialog.chatDialog[open]{display:flex}
 #chatDialog .chatTop{padding:13px 15px;background:#fff}
 .chatWindowActions{display:flex;gap:6px}
+.chatMinimize{width:auto;min-width:72px;padding:0 10px;font-size:11px;white-space:nowrap}
 #chatDialog .chatMessages{min-height:0}
 #chatDialog .chatForm{background:#fff}
 #chatDialog .chatForm input{border-radius:20px;padding-inline:14px}

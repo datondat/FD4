@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Ảnh sản phẩm">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7f2ec"/><stop offset="1" stop-color="#e9e1d8"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <g fill="none" stroke="#c8b8a9" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+    <path d="M257 185h126l64 54-46 63-31-25v163H270V277l-31 25-46-63z"/>
+    <path d="M278 185c0 28 19 48 42 48s42-20 42-48"/>
+  </g>
+  <text x="320" y="500" fill="#8f7d6e" font-family="Arial,sans-serif" font-size="24" text-anchor="middle">Ảnh sản phẩm chưa được lưu</text>
+  <text x="320" y="535" fill="#aa9a8d" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">LA FASHION</text>
+</svg>

@@ -6,8 +6,9 @@ Phiên bản hiện tại dùng MySQL/MariaDB, nên Railway service phải trỏ
 
 1. Đẩy thư mục dự án lên Git và tạo Railway service, chọn thư mục có `Dockerfile` làm Root Directory.
 2. Cấp cho ứng dụng các biến môi trường kết nối MySQL/MariaDB. Tạo trước database rỗng với charset `utf8mb4`; API tự tạo các bảng khi khởi động.
-3. Gắn Railway Volume tại `/app/persist` để lưu ảnh sản phẩm trong các lần deploy.
-4. Đặt health check path là `/api/health`, bật public networking và dùng domain HTTPS.
+3. Trong **service API (FD4)**, mở **Settings → Volumes → Add Volume** và đặt Mount Path là `/app/persist`. Volume MySQL chỉ lưu dữ liệu MySQL; nó không lưu ảnh của API.
+4. Trong **Variables** của service API, đặt `STORE_UPLOAD_DIR=/app/persist/uploads/products`, sau đó deploy lại. Đường dẫn này phải nằm bên trong mount path.
+5. Đặt health check path là `/api/health`, bật public networking và dùng domain HTTPS.
 
 ## Biến môi trường
 
@@ -34,4 +35,4 @@ Trong SePay cấu hình IPN URL `https://<domain>/api/payments/sepay/ipn` và c�
 
 ## Lưu ý dữ liệu
 
-Railway Volume chỉ giữ ảnh tải lên; dữ liệu danh mục, tài khoản, đơn hàng, đánh giá, chat và thanh toán được lưu trên MySQL/MariaDB đã cấu hình. Sao lưu database và thư mục ảnh riêng. Nếu muốn mọi dịch vụ chạy trong Railway, hãy dùng dịch vụ MySQL có private networking hoặc một máy chủ MySQL tương thích mà Railway có thể kết nối.
+Railway Volume chỉ giữ ảnh tải lên; dữ liệu danh mục, tài khoản, đơn hàng, đánh giá, chat và thanh toán được lưu trên MySQL/MariaDB đã cấu hình. Volume mới không tự khôi phục ảnh cũ đã mất khỏi filesystem tạm. Sau khi gắn Volume, người bán/quản trị mở Kênh người bán → **Thay ảnh sản phẩm** để tải lại ảnh cho các sản phẩm cũ. Ảnh tải lên sau đó sẽ còn nguyên qua các lần deploy. Sao lưu database và thư mục ảnh riêng. Nếu muốn mọi dịch vụ chạy trong Railway, hãy dùng dịch vụ MySQL có private networking hoặc một máy chủ MySQL tương thích mà Railway có thể kết nối.

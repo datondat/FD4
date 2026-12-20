@@ -83,6 +83,32 @@ class StoreService:
         product = SimpleNamespace(name=form.name.strip(), category_id=form.category_id, price=form.price, stock=form.stock, description=form.description.strip())
         return self.create_product(product, user, image_url=f"/uploads/{filename}", embedding=embedding)
 
+    async def replace_product_image(self, product_id, image, user):
+        with self.db.connect() as conn:
+            product = conn.execute("SELECT seller_id FROM products WHERE id=%s", (product_id,)).fetchone()
+        if not product:
+            raise HTTPException(404, "Không tìm thấy sản phẩm")
+        if user["role"] != "admin" and product["seller_id"] != user["id"]:
+            raise HTTPException(403, "Bạn chỉ có thể thay ảnh sản phẩm của cửa hàng mình")
+        raw = await image.read(settings.max_image_bytes + 1)
+        if len(raw) > settings.max_image_bytes:
+            raise HTTPException(413, "Ảnh vượt quá giới hạn 8 MB")
+        try:
+            picture = Image.open(io.BytesIO(raw)); picture.verify()
+            picture = Image.open(io.BytesIO(raw)).convert("RGB")
+        except (UnidentifiedImageError, OSError):
+            raise HTTPException(400, "File tải lên không phải ảnh hợp lệ")
+        picture.thumbnail((1600, 1600))
+        filename = f"{uuid.uuid4().hex}.jpg"
+        settings.upload_dir.mkdir(parents=True, exist_ok=True)
+        picture.save(settings.upload_dir / filename, format="JPEG", quality=90, optimize=True)
+        from .image_search import image_search_service
+        embedding = image_search_service.classifier.embed(picture) if image_search_service.classifier else None
+        with self.db.connect() as conn:
+            conn.execute("UPDATE products SET image_url=%s,image_embedding=%s WHERE id=%s", (f"/uploads/{filename}", json.dumps(embedding) if embedding is not None else "", product_id))
+            row = conn.execute("SELECT * FROM products WHERE id=%s", (product_id,)).fetchone()
+        return self.db.serialize_product(row)
+
     def find_similar_products(self, top_predictions, query_embedding, encoder=None, limit=200):
         candidates = top_predictions[:3]
         ids = [int(item["label"]) for item in candidates]

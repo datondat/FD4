@@ -16,6 +16,7 @@ class BuyerController:
         self.window = window
         self.products = []
         self.cart = {}
+        self.cart_dialog = None
 
     def refresh_products(self):
         view = self.window.store_view
@@ -80,6 +81,99 @@ class BuyerController:
         quantity = sum(line["quantity"] for line in lines)
         total = sum(line["price"] * line["quantity"] for line in lines)
         self.window.store_view.cart_summary.configure(text=f"Giỏ hàng: {quantity} sản phẩm · Tạm tính {total:,.0f} ₫")
+
+    def open_cart(self):
+        if self.cart_dialog is not None and self.cart_dialog.winfo_exists():
+            self.cart_dialog.lift()
+            return
+        dialog = tk.Toplevel(self.window)
+        self.cart_dialog = dialog
+        dialog.title("Giỏ hàng của bạn")
+        dialog.configure(bg="#f4f1ec")
+        dialog.transient(self.window)
+        dialog.grab_set()
+        dialog.minsize(560, 380)
+        dialog.geometry("680x500")
+        card = ttk.Frame(dialog, padding=22, style="Section.TFrame")
+        card.pack(fill="both", expand=True, padx=16, pady=16)
+        header = ttk.Frame(card, style="Section.TFrame")
+        header.pack(fill="x", pady=(0, 12))
+        ttk.Label(header, text="Giỏ hàng của bạn", style="DialogTitle.TLabel").pack(side="left")
+        self.cart_count_label = ttk.Label(header, text="", style="Sub.TLabel")
+        self.cart_count_label.pack(side="right", anchor="s")
+        rows = ttk.Frame(card, style="Section.TFrame")
+        rows.pack(fill="both", expand=True)
+        self.cart_rows = rows
+        self.cart_empty_label = ttk.Label(rows, text="Giỏ hàng đang trống. Chọn sản phẩm và bấm Thêm vào giỏ.", style="Sub.TLabel")
+        footer = ttk.Frame(card, style="Section.TFrame")
+        footer.pack(fill="x", pady=(14, 0))
+        self.cart_total_label = ttk.Label(footer, text="Tạm tính: 0 ₫", font=("Segoe UI", 11, "bold"), foreground="#d94b32", background="white")
+        self.cart_total_label.pack(side="left")
+        ttk.Button(footer, text="Tiếp tục mua sắm", command=dialog.destroy).pack(side="right", padx=(8, 0))
+        ttk.Button(footer, text="Đặt hàng", style="Accent.TButton", command=lambda: self._checkout_from_cart(dialog)).pack(side="right")
+        dialog.protocol("WM_DELETE_WINDOW", lambda: self._close_cart_dialog(dialog))
+        self._render_cart_dialog()
+        dialog.update_idletasks()
+        x = self.window.winfo_rootx() + (self.window.winfo_width() - dialog.winfo_width()) // 2
+        y = self.window.winfo_rooty() + (self.window.winfo_height() - dialog.winfo_height()) // 2
+        dialog.geometry(f"+{x}+{y}")
+
+    def _render_cart_dialog(self):
+        if not self.cart_dialog or not self.cart_dialog.winfo_exists():
+            return
+        for child in self.cart_rows.winfo_children():
+            if child is not self.cart_empty_label:
+                child.destroy()
+        lines = list(self.cart.values())
+        self.cart_empty_label.pack_forget()
+        for line in lines:
+            row = ttk.Frame(self.cart_rows, padding=(8, 8), style="Section.TFrame")
+            row.pack(fill="x", pady=3)
+            details = ttk.Frame(row, style="Section.TFrame")
+            details.pack(side="left", fill="x", expand=True)
+            ttk.Label(details, text=line["product_name"], font=("Segoe UI", 10, "bold"), background="white").pack(anchor="w")
+            ttk.Label(details, text=f'{line["price"]:,.0f} ₫ / sản phẩm', style="Sub.TLabel").pack(anchor="w")
+            ttk.Button(row, text="−", width=3, command=lambda item_id=line["product_id"]: self._change_cart_quantity(item_id, -1)).pack(side="left", padx=(5, 0))
+            ttk.Label(row, text=str(line["quantity"]), width=3, anchor="center", background="white").pack(side="left")
+            ttk.Button(row, text="+", width=3, command=lambda item_id=line["product_id"]: self._change_cart_quantity(item_id, 1)).pack(side="left")
+            ttk.Button(row, text="Xóa", command=lambda item_id=line["product_id"]: self._remove_cart_item(item_id)).pack(side="left", padx=(8, 0))
+            ttk.Label(row, text=f'{line["price"] * line["quantity"]:,.0f} ₫', width=15, anchor="e", foreground="#d94b32", background="white").pack(side="right", padx=(8, 0))
+        if not lines:
+            self.cart_empty_label.pack(expand=True)
+        quantity = sum(line["quantity"] for line in lines)
+        total = sum(line["price"] * line["quantity"] for line in lines)
+        self.cart_count_label.configure(text=f"{quantity} sản phẩm")
+        self.cart_total_label.configure(text=f"Tạm tính: {total:,.0f} ₫")
+
+    def _change_cart_quantity(self, product_id, delta):
+        line = self.cart.get(product_id)
+        if not line:
+            return
+        product = next((item for item in self.products if item["id"] == product_id), None)
+        if delta > 0 and product and line["quantity"] >= product["stock"]:
+            messagebox.showinfo("Đã đạt tồn kho", "Số lượng trong giỏ đã bằng số lượng còn lại.", parent=self.cart_dialog)
+            return
+        line["quantity"] += delta
+        if line["quantity"] <= 0:
+            self.cart.pop(product_id, None)
+        self.update_cart_summary()
+        self._render_cart_dialog()
+
+    def _remove_cart_item(self, product_id):
+        self.cart.pop(product_id, None)
+        self.update_cart_summary()
+        self._render_cart_dialog()
+
+    def _close_cart_dialog(self, dialog):
+        if self.cart_dialog is dialog:
+            self.cart_dialog = None
+        dialog.destroy()
+
+    def _checkout_from_cart(self, dialog):
+        if self.cart_dialog is dialog:
+            self.cart_dialog = None
+        dialog.destroy()
+        self.checkout()
 
     def checkout(self):
         if not self.cart:

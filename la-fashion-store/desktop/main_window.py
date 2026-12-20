@@ -35,6 +35,7 @@ class StoreDesktop(tk.Tk):
         self.account_controller = AccountController(self)
         self._build_header()
         self._build_tabs()
+        self.set_seller_access(False)
         self.buyer_controller.refresh_products()
         self.product_controller.refresh_products()
         self.account_controller.check_api()
@@ -97,7 +98,7 @@ class StoreDesktop(tk.Tk):
         hero = hero_panel.content
         hero.configure(padx=19, pady=13)
         ttk.Label(hero, text="Chào mừng đến với LA Fashion", style="HeroTitle.TLabel").pack(anchor="w")
-        ttk.Label(hero, text="Quản lý sản phẩm, đơn hàng và tìm kiếm thời trang bằng AI ngay tại đây.", style="HeroSub.TLabel").pack(anchor="w", pady=(4, 0))
+        ttk.Label(hero, text="Khám phá sản phẩm, thêm vào giỏ và đặt hàng trực tuyến.", style="HeroSub.TLabel").pack(anchor="w", pady=(4, 0))
 
     def _build_tabs(self):
         container = ttk.Frame(self, padding=(24, 0, 24, 22))
@@ -112,3 +113,11 @@ class StoreDesktop(tk.Tk):
         self.tabs.add(self.products_view, text="QUẢN LÝ SẢN PHẨM")
         self.tabs.add(self.orders_view, text="ĐƠN HÀNG")
         self.tabs.add(self.image_search_view, text="TÌM KIẾM BẰNG ẢNH")
+
+    def set_seller_access(self, enabled):
+        """Only sellers and administrators see the product management workspace."""
+        if enabled:
+            if str(self.products_view) not in self.tabs.tabs():
+                self.tabs.insert(1, self.products_view, text="QUẢN LÝ SẢN PHẨM")
+        elif str(self.products_view) in self.tabs.tabs():
+            self.tabs.forget(self.products_view)

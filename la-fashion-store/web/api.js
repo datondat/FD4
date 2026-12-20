@@ -9,7 +9,15 @@ export class ApiClient {
   }
 
   imageUrl(path) {
-    return path ? (path.startsWith("http") ? path : `${this.server}${path}`) : "";
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) {
+      try {
+        const parsed = new URL(path);
+        if (parsed.pathname.startsWith("/uploads/") || ["localhost", "127.0.0.1", "0.0.0.0"].includes(parsed.hostname)) return `${this.server}${parsed.pathname}${parsed.search}`;
+        return path;
+      } catch { return path; }
+    }
+    return `${this.server}${path.startsWith("/") ? path : `/${path}`}`;
   }
 
   async request(path, {method = "GET", body, token, headers = {}} = {}) {

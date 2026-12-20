@@ -1,9 +1,9 @@
-import {ApiClient} from "./api.js";
+import {ApiClient} from "./api.js?v=ui-3";
 import {AuthManager} from "./auth.js?v=ui-2";
-import {ProductCatalog} from "./catalog.js?v=ui-2";
+import {ProductCatalog} from "./catalog.js?v=ui-3";
 import {ReviewManager} from "./reviews.js";
-import {SellerPortal} from "./seller.js";
-import {ChatManager} from "./chat.js";
+import {SellerPortal} from "./seller.js?v=ui-3";
+import {ChatManager} from "./chat.js?v=ui-3";
 
 /** Coordinates shared UI state and connects feature objects. */
 class FashionStoreApp {
@@ -118,7 +118,8 @@ class FashionStoreApp {
     if (!this.cart.length) { const empty = document.createElement("p"); empty.className = "emptyState"; empty.textContent = "Giỏ hàng của bạn đang trống. Khám phá sản phẩm và thêm món đồ yêu thích nhé."; host.append(empty); }
     for (const line of this.cart) {
       const row = document.createElement("div"); row.className = "cartLine";
-      const img = document.createElement("img"); img.src = this.api.imageUrl(line.image_url); img.alt = line.product_name || "Sản phẩm";
+      const img = document.createElement("img"); img.src = this.api.imageUrl(line.image_url) || new URL("product-placeholder.svg", window.location.href).href; img.alt = line.product_name || "Sản phẩm";
+      img.onerror = () => { img.onerror = null; img.src = new URL("product-placeholder.svg", window.location.href).href; img.classList.add("imageUnavailable"); };
       const details = document.createElement("div"); details.className = "cartLineInfo";
       const name = document.createElement("strong"); name.textContent = line.product_name || `Sản phẩm #${line.product_id}`;
       const price = document.createElement("small"); price.textContent = this.money(line.price || 0);

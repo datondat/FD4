@@ -70,9 +70,9 @@ export class ProductCatalog {
   createCard(product) {
     const card = document.createElement("article"); card.className = "card";
     const photo = document.createElement("div"); photo.className = "photo";
-    if (product.image_url) {
-      const image = document.createElement("img"); image.src = this.api.imageUrl(product.image_url); image.alt = product.name; photo.append(image);
-    } else photo.textContent = product.category;
+    const image = document.createElement("img"); image.src = this.api.imageUrl(product.image_url) || this.placeholderUrl(); image.alt = product.name;
+    image.onerror = () => { image.onerror = null; image.src = this.placeholderUrl(); image.classList.add("imageUnavailable"); };
+    photo.append(image);
     const info = document.createElement("div"); info.className = "info";
     const title = document.createElement("h3"); title.textContent = product.name;
     photo.tabIndex = 0; photo.setAttribute("role", "button"); photo.setAttribute("aria-label", `Xem ${product.name}`);
@@ -99,7 +99,8 @@ export class ProductCatalog {
 
   openDetails(product) {
     const host = document.getElementById("productDetails"); host.replaceChildren();
-    const image = document.createElement("img"); image.className = "detailImage"; image.src = this.api.imageUrl(product.image_url); image.alt = product.name;
+    const image = document.createElement("img"); image.className = "detailImage"; image.src = this.api.imageUrl(product.image_url) || this.placeholderUrl(); image.alt = product.name;
+    image.onerror = () => { image.onerror = null; image.src = this.placeholderUrl(); image.classList.add("imageUnavailable"); };
     const copy = document.createElement("div"); copy.className = "detailCopy";
     const name = document.createElement("h2"); name.textContent = product.name;
     const category = document.createElement("p"); category.className = "meta"; category.textContent = `${product.category} · Còn ${product.stock} sản phẩm`;
@@ -113,4 +114,6 @@ export class ProductCatalog {
   money(value) {
     return new Intl.NumberFormat("vi-VN", {style: "currency", currency: "VND"}).format(value);
   }
+
+  placeholderUrl() { return new URL("product-placeholder.svg", window.location.href).href; }
 }

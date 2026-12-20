@@ -7,3 +7,22 @@
 .productDetails{display:grid;grid-template-columns:minmax(0,1fr) 1fr;gap:24px;align-items:start}.detailImage{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f3eee8;border-radius:10px}.detailCopy{display:grid;justify-items:start;gap:12px}.detailCopy h2{margin:0}.detailCopy p{margin:0;line-height:1.7}.detailCopy .reviewLink{margin:0}
 @media(max-width:650px){.checkoutLayout,.productDetails{grid-template-columns:1fr}.cartLine{grid-template-columns:52px 1fr auto;gap:8px}.cartLine>img{width:52px;height:52px}.removeLine{grid-column:3;justify-self:end}.cartBottom{justify-content:space-between;gap:10px}.wideDialog{padding:18px}.categoryNav{height:46px}.categoryNav button{padding:8px 10px}.orderSummary{order:-1}}
 .cartPage{width:min(1120px,92%);min-height:58vh;margin:34px auto 72px}.cartPage[hidden]{display:none}.backLink{border:0;background:none;color:#756c61;padding:0 0 22px;font-weight:600}.backLink:hover{color:var(--accent)}.cartPageHeading{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.cartPageHeading h1{font:700 34px 'Playfair Display',Georgia,serif;margin:3px 0}.cartPageHeading .meta{margin:0}.cartPageCount{color:var(--muted);font-size:12px}.cartPageLayout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start}.cartPage .cartLines{background:white;border:1px solid var(--line);border-radius:10px;padding:4px 18px}.cartPage .cartBottom{justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:14px;font-size:13px}.cartPageSummary{padding:20px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.cartPageSummary .eyebrow{margin:0}.cartPageSummary .cartBottom strong{font-size:20px}.cartPageSummary>.add{width:100%;padding:13px;margin-top:12px}.shippingHint{font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px}.secureHint{margin-top:14px;color:var(--green);font-size:10px;text-align:center}.cartPage .emptyState{margin:0}@media(max-width:750px){.cartPageLayout{grid-template-columns:1fr}.cartPageHeading h1{font-size:27px}.cartPageSummary{order:-1}.cartPage .cartLines{padding:4px 10px}}
+
+/* Compact Messenger-style support window. The conversation stays connected when minimized. */
+#chatDialog.chatDialog{position:fixed;inset:auto 22px 22px auto;margin:0;padding:0;width:min(370px,calc(100vw - 24px));height:min(500px,calc(100dvh - 32px));max-width:none;max-height:none;overflow:hidden;flex-direction:column;border:1px solid #e8e1d9;border-radius:16px;background:#fff;box-shadow:0 18px 55px #211f1d30;z-index:40}
+#chatDialog.chatDialog[open]{display:flex}
+#chatDialog .chatTop{padding:13px 15px;background:#fff}
+.chatWindowActions{display:flex;gap:6px}
+#chatDialog .chatMessages{min-height:0}
+#chatDialog .chatForm{background:#fff}
+#chatDialog .chatForm input{border-radius:20px;padding-inline:14px}
+#chatDialog .chatForm .add{border-radius:20px;padding-inline:16px}
+#chatInboxDialog.chatDialog{width:min(460px,92vw);height:auto;max-height:75vh;position:fixed;inset:0;margin:auto;display:none;flex-direction:column;overflow:hidden}
+#chatInboxDialog.chatDialog[open]{display:flex}
+.chatInboxList{min-height:80px;max-height:60vh}
+.chatRestore{position:fixed;right:22px;bottom:22px;z-index:41;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:12px 18px;background:#ee4d2d;color:#fff;font-weight:700;box-shadow:0 8px 28px #211f1d35}
+.chatRestore[hidden]{display:none}
+.chatRestore span{font-size:11px;color:#b8f2c4}
+.chatRestore b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#ee4d2d;font-size:11px}
+.photo img.imageUnavailable,.detailImage.imageUnavailable,.cartLine>img.imageUnavailable{object-fit:contain;padding:24px;background:#f3eee8}
+@media(max-width:500px){#chatDialog.chatDialog{inset:auto 8px 8px auto;width:calc(100vw - 16px);height:min(460px,calc(100dvh - 16px))}.chatRestore{right:14px;bottom:14px}}

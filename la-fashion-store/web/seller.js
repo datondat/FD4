@@ -46,7 +46,24 @@ export class SellerPortal {
     const heading = document.createElement("div");
     const title = document.createElement("strong"); title.textContent = product.name;
     const price = document.createElement("span"); price.textContent = ` · ${this.money(product.price)}`;
-    heading.append(title, price); section.append(heading);
+    heading.append(title, price);
+    const replaceButton = document.createElement("button"); replaceButton.className = "reviewLink"; replaceButton.textContent = "Thay ảnh sản phẩm";
+    const imageInput = document.createElement("input"); imageInput.type = "file"; imageInput.accept = "image/png,image/jpeg,image/webp"; imageInput.hidden = true;
+    replaceButton.onclick = () => imageInput.click();
+    imageInput.onchange = async () => {
+      const file = imageInput.files[0];
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) { this.notify("Ảnh vượt quá giới hạn 8 MB."); imageInput.value = ""; return; }
+      const body = new FormData(); body.append("image", file);
+      try {
+        await this.api.request(`/seller/products/${product.id}/image`, {method: "POST", body, token: this.auth.token});
+        this.notify(`Đã cập nhật ảnh cho “${product.name}”.`);
+        await this.catalog.load();
+        await this.loadProducts();
+      } catch (error) { this.notify(error.message || "Không cập nhật được ảnh."); }
+      finally { imageInput.value = ""; }
+    };
+    section.append(heading, replaceButton, imageInput);
     try {
       const reviews = await this.api.request(`/products/${product.id}/reviews`);
       if (!reviews.length) { const empty = document.createElement("p"); empty.className = "meta"; empty.textContent = "Chưa có đánh giá."; section.append(empty); }

@@ -44,6 +44,7 @@ class AccountController:
             window.account_name.configure(text="")
             window.account_button.set_text("Đăng nhập")
             window.products_view.set_manage_enabled(False)
+            window.set_seller_access(False)
             window.buyer_controller.refresh_products()
             window.order_controller.refresh_orders()
             messagebox.showinfo("Đã đăng xuất", "Phiên đăng nhập Desktop đã kết thúc.", parent=window)
@@ -70,7 +71,9 @@ class AccountController:
             window.user = result["user"]
             window.account_name.configure(text=f"{window.user['full_name']} · {window.user['role']}")
             window.account_button.set_text("Đăng xuất")
-            window.products_view.set_manage_enabled(window.user["role"] == "admin" or window.user.get("is_seller", False))
+            seller_access = window.user["role"] == "admin" or window.user.get("is_seller", False)
+            window.products_view.set_manage_enabled(seller_access)
+            window.set_seller_access(seller_access)
             window.buyer_controller.refresh_products()
             window.order_controller.refresh_orders()
             messagebox.showinfo(success_title, f"Xin chào {window.user['full_name']}.", parent=window)

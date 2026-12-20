@@ -6,8 +6,15 @@ export class ChatManager {
     this.notify = notify;
     this.socket = null;
     this.ready = false;
+    this.minimized = false;
     document.getElementById("chatBtn").onclick = () => this.openInbox();
     document.getElementById("chatClose").onclick = () => this.closeChat();
+    document.getElementById("chatMinimize").onclick = () => this.minimizeChat();
+    document.getElementById("chatRestore").onclick = () => this.restoreChat();
+    document.getElementById("chatDialog").addEventListener("cancel", (event) => {
+      event.preventDefault();
+      this.minimizeChat();
+    });
     document.getElementById("chatForm").onsubmit = (event) => this.send(event);
     document.getElementById("chatInboxClose").onclick = () => document.getElementById("chatInboxDialog").close();
   }
@@ -57,6 +64,10 @@ export class ChatManager {
   async openConversation(conversation) {
     this.closeSocket();
     const dialog = document.getElementById("chatDialog");
+    dialog.close();
+    this.minimized = false;
+    document.getElementById("chatRestore").hidden = true;
+    document.getElementById("chatUnread").hidden = true;
     const other = this.auth.user.id === conversation.buyer_id ? conversation.seller_name : conversation.buyer_name;
     document.getElementById("chatTitle").textContent = `${other} · ${conversation.product_name}`;
     const history = document.getElementById("chatMessages");
@@ -65,7 +76,7 @@ export class ChatManager {
     try {
       const messages = await this.api.request(`/chat/conversations/${conversation.id}/messages`, {token: this.auth.token});
       for (const message of messages) this.renderMessage(message);
-      dialog.showModal();
+      dialog.show();
       history.scrollTop = history.scrollHeight;
       const wsBase = this.api.server.replace(/^http/, "ws");
       this.ready = false;
@@ -77,6 +88,9 @@ export class ChatManager {
         if (payload.type === "message") {
           this.renderMessage(payload.message);
           history.scrollTop = history.scrollHeight;
+          if (this.minimized && payload.message.sender_id !== this.auth.user.id) {
+            document.getElementById("chatUnread").hidden = false;
+          }
         }
       };
       this.socket.onclose = () => {
@@ -122,5 +136,26 @@ export class ChatManager {
   closeChat() {
     this.closeSocket();
     document.getElementById("chatDialog").close();
+    document.getElementById("chatRestore").hidden = true;
+    document.getElementById("chatUnread").hidden = true;
+    this.minimized = false;
+  }
+
+  minimizeChat() {
+    const dialog = document.getElementById("chatDialog");
+    if (!dialog.open) return;
+    dialog.close();
+    this.minimized = true;
+    document.getElementById("chatRestore").hidden = false;
+  }
+
+  restoreChat() {
+    const dialog = document.getElementById("chatDialog");
+    if (!dialog.dataset.conversationId) return;
+    dialog.show();
+    this.minimized = false;
+    document.getElementById("chatRestore").hidden = true;
+    document.getElementById("chatUnread").hidden = true;
+    document.getElementById("chatInput").focus();
   }
 }

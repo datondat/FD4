@@ -3,7 +3,7 @@ import {AuthManager} from "./auth.js?v=ui-2";
 import {ProductCatalog} from "./catalog.js?v=ui-3";
 import {ReviewManager} from "./reviews.js";
 import {SellerPortal} from "./seller.js?v=ui-3";
-import {ChatManager} from "./chat.js?v=ui-5";
+import {ChatManager} from "./chat.js?v=ui-6";
 
 /** Coordinates shared UI state and connects feature objects. */
 class FashionStoreApp {

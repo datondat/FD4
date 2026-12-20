@@ -3,7 +3,7 @@ import {AuthManager} from "./auth.js?v=ui-2";
 import {ProductCatalog} from "./catalog.js?v=ui-3";
 import {ReviewManager} from "./reviews.js";
 import {SellerPortal} from "./seller.js?v=ui-3";
-import {ChatManager} from "./chat.js?v=ui-4";
+import {ChatManager} from "./chat.js?v=ui-5";
 
 /** Coordinates shared UI state and connects feature objects. */
 class FashionStoreApp {
@@ -102,15 +102,13 @@ class FashionStoreApp {
     const page = document.getElementById("cartPage");
     page.hidden = !show;
     page.style.display = show ? "block" : "none";
-    for (const selector of [".hero", ".serviceBar", "main > .sectionHead", "#products"]) {
-      const element = document.querySelector(selector); if (element) element.hidden = show;
-    }
+    document.body.classList.toggle("cartOpen", show);
     const sellerPanel = document.getElementById("sellerPanel");
     if (show && !this.cartPageWasOpen) { this.sellerPanelWasOpen = !sellerPanel.hidden; sellerPanel.hidden = true; }
     if (!show && this.cartPageWasOpen) sellerPanel.hidden = !this.sellerPanelWasOpen;
     this.cartPageWasOpen = show;
     if (updateUrl) window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}${show ? "#cart" : ""}`);
-    window.scrollTo({top: 0, behavior: "smooth"});
+    document.documentElement.style.overflow = show ? "hidden" : "";
   }
 
   renderCart() {

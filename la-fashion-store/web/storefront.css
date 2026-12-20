@@ -27,3 +27,14 @@
 .chatRestore b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#ee4d2d;font-size:11px}
 .photo img.imageUnavailable,.detailImage.imageUnavailable,.cartLine>img.imageUnavailable{object-fit:contain;padding:24px;background:#f3eee8}
 @media(max-width:500px){#chatDialog.chatDialog{inset:auto 8px 8px auto;width:calc(100vw - 16px);height:min(460px,calc(100dvh - 16px))}.chatRestore{right:14px;bottom:14px}}
+
+/* Center the cart as a modal so checkout stays visible without scrolling the shop page. */
+body.cartOpen{overflow:hidden}
+body.cartOpen::before{content:"";position:fixed;inset:0;z-index:60;background:#1e1b19a8;backdrop-filter:blur(3px)}
+#cartPage.cartPage{position:fixed;z-index:61;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1040px,calc(100vw - 36px));max-height:min(86dvh,820px);min-height:0;margin:0;padding:26px;overflow:auto;border:1px solid #e8e1d9;border-radius:18px;background:#f7f5f1;box-shadow:0 24px 90px #0005}
+#cartPage .backLink{padding-bottom:12px}
+#cartPage .cartPageHeading{padding-bottom:13px;margin-bottom:14px}
+#cartPage .cartPageHeading h1{font-size:30px}
+#cartPage .cartLines{max-height:min(56dvh,520px);overflow:auto}
+#cartPage .cartPageSummary{position:sticky;top:0}
+@media(max-width:750px){#cartPage.cartPage{width:calc(100vw - 20px);max-height:90dvh;padding:18px;border-radius:14px}#cartPage .cartLines{max-height:38dvh}#cartPage .cartPageHeading h1{font-size:25px}}

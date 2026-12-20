@@ -19,7 +19,7 @@ class AccountController:
 
     def change_server(self):
         window = self.window
-        value = simpledialog.askstring("Kết nối máy chủ", "Nhập địa chỉ API trên máy chủ trong mạng LAN:\nVí dụ: http://192.168.1.25:8000/api", initialvalue=window.api.base_url, parent=window)
+        value = simpledialog.askstring("Kết nối máy chủ", "Nhập URL API đầy đủ. Railway: https://shop.beossss.id.vn/api\nChạy local: http://127.0.0.1:8000/api", initialvalue=window.api.base_url, parent=window)
         if not value:
             return
         candidate = value.strip().rstrip("/")

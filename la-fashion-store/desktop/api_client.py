@@ -12,6 +12,7 @@ if os.name == "nt":
 else:
     SETTINGS_DIR = Path.home() / ".la-fashion"
 SETTINGS_FILE = SETTINGS_DIR / "desktop-settings.json"
+DEFAULT_API_URL = "https://shop.beossss.id.vn/api"
 
 
 class ApiError(Exception):
@@ -21,10 +22,21 @@ class ApiError(Exception):
 class ApiClient:
     def __init__(self):
         try:
-            saved_url = json.loads(SETTINGS_FILE.read_text(encoding="utf-8")).get("api_url", "")
+            saved_settings = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
         except (OSError, ValueError, AttributeError):
-            saved_url = ""
-        self.base_url = os.getenv("LA_FASHION_API", saved_url or "http://127.0.0.1:8000/api")
+            saved_settings = {}
+        saved_url = saved_settings.get("api_url", "")
+        manually_selected = saved_settings.get("manual_server", False)
+        # A stale localhost address must not override the Railway API by default.
+        # Users can still select localhost:8000 explicitly from the Server button.
+        if os.getenv("LA_FASHION_API"):
+            self.base_url = os.getenv("LA_FASHION_API").rstrip("/")
+        elif manually_selected and saved_url:
+            self.base_url = saved_url
+        elif saved_url and not saved_url.startswith(("http://127.0.0.1", "http://localhost")):
+            self.base_url = saved_url
+        else:
+            self.base_url = DEFAULT_API_URL
         self.token = ""
 
     def request(self, path: str, method: str = "GET", data=None, file_path: str | None = None, file_field: str = "file"):
@@ -67,4 +79,4 @@ class ApiClient:
     def save_server(self, url: str):
         self.base_url = url
         SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
-        SETTINGS_FILE.write_text(json.dumps({"api_url": self.base_url}, indent=2), encoding="utf-8")
+        SETTINGS_FILE.write_text(json.dumps({"api_url": self.base_url, "manual_server": True}, indent=2), encoding="utf-8")

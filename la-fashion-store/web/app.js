@@ -26,7 +26,11 @@ class FashionStoreApp {
     this.seller = new SellerPortal(this.api, this.auth, this.catalog, (message) => this.notify(message));
     document.getElementById("cartBtn").onclick = () => this.openCart();
     document.getElementById("backToShop").onclick = () => this.setCartPage(false);
-    window.addEventListener("hashchange", () => this.setCartPage(window.location.hash === "#cart", false));
+    window.addEventListener("hashchange", () => {
+      const showCart = window.location.hash === "#cart";
+      if (showCart) this.renderCart();
+      this.setCartPage(showCart, false);
+    });
     document.getElementById("accountBtn").onclick = () => this.openAccount();
     document.getElementById("goCheckout").onclick = () => this.beginCheckout();
     document.getElementById("checkoutForm").onsubmit = (event) => this.createOrder(event);
@@ -95,7 +99,9 @@ class FashionStoreApp {
   }
 
   setCartPage(show, updateUrl = true) {
-    document.getElementById("cartPage").hidden = !show;
+    const page = document.getElementById("cartPage");
+    page.hidden = !show;
+    page.style.display = show ? "block" : "none";
     for (const selector of [".hero", ".serviceBar", "main > .sectionHead", "#products"]) {
       const element = document.querySelector(selector); if (element) element.hidden = show;
     }

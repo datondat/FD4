@@ -1,6 +1,6 @@
 import {ApiClient} from "./api.js";
-import {AuthManager} from "./auth.js";
-import {ProductCatalog} from "./catalog.js";
+import {AuthManager} from "./auth.js?v=ui-2";
+import {ProductCatalog} from "./catalog.js?v=ui-2";
 import {ReviewManager} from "./reviews.js";
 import {SellerPortal} from "./seller.js";
 import {ChatManager} from "./chat.js";
@@ -26,6 +26,7 @@ class FashionStoreApp {
     this.seller = new SellerPortal(this.api, this.auth, this.catalog, (message) => this.notify(message));
     document.getElementById("cartBtn").onclick = () => this.openCart();
     document.getElementById("backToShop").onclick = () => this.setCartPage(false);
+    window.addEventListener("hashchange", () => this.setCartPage(window.location.hash === "#cart", false));
     document.getElementById("accountBtn").onclick = () => this.openAccount();
     document.getElementById("goCheckout").onclick = () => this.beginCheckout();
     document.getElementById("checkoutForm").onsubmit = (event) => this.createOrder(event);
@@ -37,6 +38,7 @@ class FashionStoreApp {
     document.querySelectorAll(".categoryNav button").forEach((button) => button.onclick = () => this.catalog.selectQuickCategory(button.dataset.category, button.textContent));
     document.getElementById("imageFile").onchange = (event) => this.searchByImage(event);
     this.refreshHeader();
+    if (window.location.hash === "#cart") this.openCart();
     this.handlePaymentReturn();
   }
 
@@ -92,7 +94,7 @@ class FashionStoreApp {
     this.setCartPage(true);
   }
 
-  setCartPage(show) {
+  setCartPage(show, updateUrl = true) {
     document.getElementById("cartPage").hidden = !show;
     for (const selector of [".hero", ".serviceBar", "main > .sectionHead", "#products"]) {
       const element = document.querySelector(selector); if (element) element.hidden = show;
@@ -101,6 +103,7 @@ class FashionStoreApp {
     if (show && !this.cartPageWasOpen) { this.sellerPanelWasOpen = !sellerPanel.hidden; sellerPanel.hidden = true; }
     if (!show && this.cartPageWasOpen) sellerPanel.hidden = !this.sellerPanelWasOpen;
     this.cartPageWasOpen = show;
+    if (updateUrl) window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}${show ? "#cart" : ""}`);
     window.scrollTo({top: 0, behavior: "smooth"});
   }
 

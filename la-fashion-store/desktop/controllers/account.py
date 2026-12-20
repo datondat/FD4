@@ -42,7 +42,7 @@ class AccountController:
             window.api.token = ""
             window.user = None
             window.account_name.configure(text="")
-            window.account_button.configure(text="Đăng nhập")
+            window.account_button.set_text("Đăng nhập")
             window.products_view.set_manage_enabled(False)
             window.buyer_controller.refresh_products()
             window.order_controller.refresh_orders()
@@ -69,7 +69,7 @@ class AccountController:
             window.api.token = result["access_token"]
             window.user = result["user"]
             window.account_name.configure(text=f"{window.user['full_name']} · {window.user['role']}")
-            window.account_button.configure(text="Đăng xuất")
+            window.account_button.set_text("Đăng xuất")
             window.products_view.set_manage_enabled(window.user["role"] == "admin" or window.user.get("is_seller", False))
             window.buyer_controller.refresh_products()
             window.order_controller.refresh_orders()

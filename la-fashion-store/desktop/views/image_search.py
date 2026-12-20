@@ -5,7 +5,7 @@ from tkinter import filedialog, messagebox, ttk
 from PIL import Image, ImageTk
 
 from ..api_client import ApiError
-from .widgets import create_table
+from .widgets import RoundedButton, RoundedPanel, create_table
 
 
 class ImageSearchView(ttk.Frame):
@@ -16,17 +16,26 @@ class ImageSearchView(ttk.Frame):
         self._build()
 
     def _build(self):
-        ttk.Label(self, text="Tìm sản phẩm bằng ảnh", style="Title.TLabel").pack(anchor="w")
-        ttk.Label(self, text="AI dự đoán danh mục và xếp sản phẩm theo độ phù hợp ảnh.", style="Sub.TLabel").pack(anchor="w", pady=(3, 18))
+        title_panel = RoundedPanel(self, fill="#ffffff", parent_bg="#f4f1ec", radius=15)
+        title_panel.pack(fill="x", pady=(0, 14))
+        title = title_panel.content; title.configure(padx=17, pady=13)
+        ttk.Label(title, text="Tìm sản phẩm bằng ảnh", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(title, text="AI dự đoán danh mục và xếp sản phẩm theo độ phù hợp ảnh.", style="Sub.TLabel").pack(anchor="w", pady=(3, 0))
         body = ttk.Frame(self); body.pack(fill="both", expand=True)
-        left = ttk.Frame(body, width=280); left.pack(side="left", fill="y", padx=(0, 20)); left.pack_propagate(False)
-        self.preview = tk.Label(left, text="Chưa chọn ảnh", bg="white", fg="#8b877f", width=32, height=15, relief="flat")
+        left_panel = RoundedPanel(body, fill="#ffffff", parent_bg="#f4f1ec", radius=15)
+        left_panel.configure(width=330)
+        left_panel.pack(side="left", fill="y", padx=(0, 15))
+        left_panel.pack_propagate(False)
+        left = left_panel.content; left.configure(width=300, padx=14, pady=14); left.pack_propagate(False)
+        self.preview = tk.Label(left, text="Chưa chọn ảnh", bg="#faf8f5", fg="#8b877f", width=32, height=15, relief="flat")
         self.preview.pack(fill="x", pady=(0, 12))
-        ttk.Button(left, text="Chọn ảnh và nhận diện", style="Accent.TButton", command=self.classify).pack(fill="x")
-        self.summary = ttk.Label(left, text="Kết quả AI sẽ hiển thị tại đây.", wraplength=270, justify="left")
+        RoundedButton(left, text="Chọn ảnh và nhận diện", command=self.classify, primary=True, parent_bg="#ffffff").pack(fill="x")
+        self.summary = ttk.Label(left, text="Kết quả AI sẽ hiển thị tại đây.", wraplength=270, justify="left", background="#ffffff")
         self.summary.pack(anchor="w", pady=14)
-        right = ttk.Frame(body); right.pack(side="left", fill="both", expand=True)
-        ttk.Label(right, text="Sản phẩm phù hợp nhất", font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=(0, 8))
+        right_panel = RoundedPanel(body, fill="#ffffff", parent_bg="#f4f1ec", radius=15)
+        right_panel.pack(side="left", fill="both", expand=True)
+        right = right_panel.content; right.configure(padx=14, pady=14)
+        ttk.Label(right, text="Sản phẩm phù hợp nhất", font=("Segoe UI", 11, "bold"), background="#ffffff").pack(anchor="w", pady=(0, 8))
         self.results = create_table(right, [("id", "Mã", 65), ("name", "Tên sản phẩm", 250), ("category", "Danh mục", 160), ("similarity", "Phù hợp ảnh", 95), ("price", "Giá (VND)", 120), ("stock", "Tồn kho", 80)])
 
     def classify(self):

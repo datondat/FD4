@@ -12,14 +12,18 @@ from .views.image_search import ImageSearchView
 from .views.orders import OrdersView
 from .views.products import ProductsView
 from .views.store import StoreView
+from .views.widgets import RoundedButton, RoundedPanel
 
 
 class StoreDesktop(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("LA Fashion | Cửa hàng thời trang")
-        self.geometry("1360x860")
-        self.minsize(1020, 700)
+        screen_width, screen_height = self.winfo_screenwidth(), self.winfo_screenheight()
+        window_width = min(1360, max(760, int(screen_width * 0.90)))
+        window_height = min(860, max(620, int(screen_height * 0.88)))
+        self.minsize(min(1020, window_width), min(700, window_height))
+        self.geometry(f"{window_width}x{window_height}+{(screen_width-window_width)//2}+{(screen_height-window_height)//2}")
         self.configure(bg="#f4f1ec")
         self.api = ApiClient()
         self.user = None
@@ -34,6 +38,14 @@ class StoreDesktop(tk.Tk):
         self.buyer_controller.refresh_products()
         self.product_controller.refresh_products()
         self.account_controller.check_api()
+        self.after(0, self._center_window)
+
+    def _center_window(self):
+        self.update_idletasks()
+        width, height = self.winfo_width(), self.winfo_height()
+        x = max(0, (self.winfo_screenwidth() - width) // 2)
+        y = max(0, (self.winfo_screenheight() - height) // 2)
+        self.geometry(f"{width}x{height}+{x}+{y}")
 
     def _configure_style(self):
         style = ttk.Style(self)
@@ -46,8 +58,9 @@ class StoreDesktop(tk.Tk):
         style.configure("HeroTitle.TLabel", background="#f8e9df", foreground="#29251f", font=("Segoe UI", 19, "bold"))
         style.configure("HeroSub.TLabel", background="#f8e9df", foreground="#766e65", font=("Segoe UI", 10))
         style.configure("TLabel", background="#f4f1ec", foreground="#29251f", font=("Segoe UI", 10))
-        style.configure("Title.TLabel", font=("Segoe UI", 22, "bold"), foreground="#29251f")
-        style.configure("Sub.TLabel", font=("Segoe UI", 9), foreground="#837f76")
+        style.configure("Title.TLabel", background="#ffffff", font=("Segoe UI", 22, "bold"), foreground="#29251f")
+        style.configure("Sub.TLabel", background="#ffffff", font=("Segoe UI", 9), foreground="#837f76")
+        style.configure("PageTitle.TLabel", background="#f4f1ec", font=("Segoe UI", 22, "bold"), foreground="#29251f")
         style.configure("Section.TFrame", background="#ffffff", relief="flat")
         style.configure("DialogTitle.TLabel", font=("Segoe UI", 16, "bold"))
         style.configure("TButton", font=("Segoe UI", 9), padding=(13, 9), borderwidth=0)
@@ -62,8 +75,10 @@ class StoreDesktop(tk.Tk):
         style.map("TNotebook.Tab", background=[("selected", "#ffffff")], foreground=[("selected", "#ee4d2d")])
 
     def _build_header(self):
-        header = ttk.Frame(self, padding=(26, 18, 26, 12), style="Header.TFrame")
-        header.pack(fill="x")
+        header_panel = RoundedPanel(self, fill="#211f1d", parent_bg="#f4f1ec", radius=18, margin=5)
+        header_panel.pack(fill="x", padx=18, pady=(14, 5))
+        header = header_panel.content
+        header.configure(padx=24, pady=15)
         brand = ttk.Frame(header, style="Header.TFrame")
         brand.pack(side="left")
         ttk.Label(brand, text="LA FASHION", style="Header.TLabel", font=("Segoe UI", 19, "bold")).pack(anchor="w")
@@ -72,14 +87,15 @@ class StoreDesktop(tk.Tk):
         right.pack(side="right")
         self.api_status = ttk.Label(right, text="Đang kết nối…", style="HeaderMuted.TLabel")
         self.api_status.pack(side="left", padx=(0, 14))
-        ttk.Button(right, text="Máy chủ", command=self.account_controller.change_server).pack(side="left", padx=(0, 8))
+        RoundedButton(right, text="Máy chủ", command=self.account_controller.change_server, parent_bg="#211f1d").pack(side="left", padx=(0, 8))
         self.account_name = ttk.Label(right, text="", style="HeaderMuted.TLabel")
         self.account_name.pack(side="left", padx=(0, 8))
-        self.account_button = ttk.Button(right, text="Đăng nhập", command=self.account_controller.login)
+        self.account_button = RoundedButton(right, text="Đăng nhập", command=self.account_controller.login, primary=True, parent_bg="#211f1d")
         self.account_button.pack(side="left")
-        ttk.Separator(self).pack(fill="x", padx=26, pady=(2, 12))
-        hero = ttk.Frame(self, padding=(20, 14), style="Hero.TFrame")
-        hero.pack(fill="x", padx=26, pady=(0, 14))
+        hero_panel = RoundedPanel(self, fill="#f8e9df", parent_bg="#f4f1ec", radius=18, margin=5)
+        hero_panel.pack(fill="x", padx=24, pady=(8, 14))
+        hero = hero_panel.content
+        hero.configure(padx=19, pady=13)
         ttk.Label(hero, text="Chào mừng đến với LA Fashion", style="HeroTitle.TLabel").pack(anchor="w")
         ttk.Label(hero, text="Quản lý sản phẩm, đơn hàng và tìm kiếm thời trang bằng AI ngay tại đây.", style="HeroSub.TLabel").pack(anchor="w", pady=(4, 0))
 

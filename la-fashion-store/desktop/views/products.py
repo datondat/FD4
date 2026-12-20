@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from ..constants import CATEGORIES
-from .widgets import create_table
+from .widgets import RoundedPanel, create_table
 
 
 class ProductsView(ttk.Frame):
@@ -15,11 +15,15 @@ class ProductsView(ttk.Frame):
         self._build()
 
     def _build(self):
-        head = ttk.Frame(self); head.pack(fill="x", pady=(0, 14))
+        head_panel = RoundedPanel(self, fill="#ffffff", parent_bg="#f4f1ec", radius=15)
+        head_panel.pack(fill="x", pady=(0, 14))
+        head = head_panel.content; head.configure(padx=17, pady=13)
         ttk.Label(head, text="Gian hàng của bạn", style="Title.TLabel").pack(side="left")
         ttk.Label(head, text="Thêm ảnh qua Web hoặc nhập hàng loạt bằng CSV", style="Sub.TLabel").pack(side="right", anchor="s")
         self.count = ttk.Label(head, text="", style="Sub.TLabel"); self.count.pack(side="right", anchor="s")
-        filters = ttk.Frame(self); filters.pack(fill="x", pady=(0, 12))
+        filters_panel = RoundedPanel(self, fill="#ffffff", parent_bg="#f4f1ec", radius=13)
+        filters_panel.pack(fill="x", pady=(0, 12))
+        filters = filters_panel.content; filters.configure(padx=12, pady=9)
         self.query_entry = ttk.Entry(filters, textvariable=self.query_var, width=32)
         self.query_entry.pack(side="left", padx=(0, 8))
         self.query_entry.bind("<Return>", lambda _event: self.controller.refresh_products())
@@ -28,13 +32,16 @@ class ProductsView(ttk.Frame):
         self.category_box.bind("<<ComboboxSelected>>", lambda _event: self.controller.refresh_products())
         ttk.Button(filters, text="Tìm", command=self.controller.refresh_products).pack(side="left")
         ttk.Button(filters, text="Làm mới", command=self.controller.clear_filters).pack(side="left", padx=6)
-        summary = ttk.Frame(self, padding=(14, 12))
-        summary.pack(fill="x", pady=(0, 12))
+        summary_panel = RoundedPanel(self, fill="#ffffff", parent_bg="#f4f1ec", radius=13)
+        summary_panel.pack(fill="x", pady=(0, 12))
+        summary = summary_panel.content; summary.configure(padx=14, pady=10)
         ttk.Label(summary, text="Sản phẩm đang kinh doanh", font=("Segoe UI", 11, "bold")).pack(side="left")
         ttk.Label(summary, text="Chọn một sản phẩm để sửa hoặc xóa", style="Sub.TLabel").pack(side="right")
         self.tree = create_table(self, [("id", "Mã", 70), ("name", "Tên sản phẩm", 330), ("category", "Danh mục", 210), ("price", "Giá (VND)", 150), ("stock", "Tồn kho", 100)])
         self.tree.bind("<Double-1>", lambda _event: self.controller.edit_product())
-        actions = ttk.Frame(self); actions.pack(fill="x", pady=(12, 0))
+        actions_panel = RoundedPanel(self, fill="#ffffff", parent_bg="#f4f1ec", radius=13)
+        actions_panel.pack(fill="x", pady=(12, 0))
+        actions = actions_panel.content; actions.configure(padx=12, pady=9)
         self.add_button = ttk.Button(actions, text="＋  Thêm sản phẩm", style="Accent.TButton", command=self.controller.add_product)
         self.add_button.pack(side="left")
         self.edit_button = ttk.Button(actions, text="Sửa sản phẩm", command=self.controller.edit_product)

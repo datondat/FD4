@@ -20,6 +20,33 @@ class StoreService:
     def __init__(self, db=database):
         self.db = db
 
+    def delete_expired_unpaid_orders(self, batch_size=100):
+        """Delete unpaid orders older than 30 minutes and release their stock."""
+        deleted = 0
+        with self.db.connect() as conn:
+            rows = conn.execute(
+                "SELECT id FROM orders WHERE payment_status='unpaid' "
+                "AND created_at <= NOW() - INTERVAL 30 MINUTE "
+                "ORDER BY id LIMIT %s FOR UPDATE",
+                (batch_size,),
+            ).fetchall()
+            for order in rows:
+                order_id = order["id"]
+                lines = conn.execute(
+                    "SELECT product_id,quantity FROM order_items WHERE order_id=%s",
+                    (order_id,),
+                ).fetchall()
+                for line in lines:
+                    conn.execute(
+                        "UPDATE products SET stock=stock+%s WHERE id=%s",
+                        (line["quantity"], line["product_id"]),
+                    )
+                conn.execute("DELETE FROM payment_events WHERE order_id=%s", (order_id,))
+                conn.execute("DELETE FROM order_items WHERE order_id=%s", (order_id,))
+                conn.execute("DELETE FROM orders WHERE id=%s", (order_id,))
+                deleted += 1
+        return deleted
+
     def products(self, category_id=None, q=None, limit=100, offset=0):
         if category_id is not None and category_id not in LABELS:
             raise HTTPException(400, "category_id phải nằm trong khoảng 0–9")
@@ -175,6 +202,7 @@ class StoreService:
         return dict(row)
 
     def checkout(self, body, user):
+        self.delete_expired_unpaid_orders()
         quantities = {}
         for line in body.items:
             quantities[line.product_id] = quantities.get(line.product_id, 0) + line.quantity
@@ -197,6 +225,7 @@ class StoreService:
         return {"id": order_id, "total": total, "status": "pending", "payment_status": "unpaid", "items": len(products)}
 
     def orders(self, user):
+        self.delete_expired_unpaid_orders()
         with self.db.connect() as conn:
             if user["role"] == "admin":
                 rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()

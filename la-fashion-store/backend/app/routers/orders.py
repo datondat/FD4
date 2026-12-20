@@ -24,6 +24,7 @@ def list_orders(user: dict = Depends(current_user)):
 @router.post("/{order_id}/payment")
 def retry_payment(order_id: int, user: dict = Depends(current_user)):
     payment_service.ensure_configured()
+    store_service.delete_expired_unpaid_orders()
     with store_service.db.connect() as conn:
         row = conn.execute("SELECT * FROM orders WHERE id=%s", (order_id,)).fetchone()
     if not row or (user["role"] != "admin" and row["user_id"] != user["id"]):

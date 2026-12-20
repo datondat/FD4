@@ -84,6 +84,8 @@ Người mua đăng ký tài khoản để đặt hàng, đánh giá sản phẩ
 
 Dự án tích hợp checkout SePay cho chuyển khoản VietQR. SePay gửi IPN về API; chỉ IPN có `X-Secret-Key` đúng, mã hóa đơn/số tiền khớp và trạng thái giao dịch hợp lệ mới chuyển `payment_status` sang `paid`. Trang redirect thành công của khách không tự xác nhận tiền. Đơn hàng và mã giao dịch được lưu trong MySQL/MariaDB.
 
+Đơn chưa thanh toán sẽ bị xóa sau 30 phút tính từ lúc tạo; API tự quét định kỳ và hoàn lại tồn kho đã giữ. Đơn đã thanh toán không bị ảnh hưởng.
+
 1. Tạo tài khoản SePay, bật Payment Gateway và lấy Merchant ID + Secret Key cho **Sandbox**.
 2. Dùng `.env.example` làm mẫu, rồi đặt các giá trị vào Environment Variables của PyCharm/PowerShell hoặc host (dự án không tự nạp file `.env`). Không commit key thật lên Git hoặc gửi key vào chat.
 3. Trong SePay cấu hình IPN URL là `https://TEN-MIEN-CUA-BAN/api/payments/sepay/ipn`, kiểu xác thực Secret Key, và dùng cùng giá trị với `SEPAY_IPN_SECRET`.

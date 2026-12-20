@@ -87,7 +87,7 @@ class PaymentService:
         tx=transaction
         event_id=str(tx.get("id") or tx.get("transaction_id") or data.get("id") or f"{invoice}:{payload.get('timestamp','')}")
         with database.connect() as conn:
-            order=conn.execute("SELECT id,total,payment_status FROM orders WHERE payment_invoice=%s",(invoice,)).fetchone()
+            order=conn.execute("SELECT id,total,payment_status FROM orders WHERE payment_invoice=%s FOR UPDATE",(invoice,)).fetchone()
             if not order:
                 raise HTTPException(404,"Không tìm thấy đơn hàng thanh toán")
             expected_amount=Decimal(str(order["total"])).quantize(Decimal("0.01"))

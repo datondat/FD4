@@ -166,6 +166,7 @@ class Database:
             self._ensure_index(conn, "chat_messages", "idx_chat_messages_conversation", "conversation_id,id")
             self._ensure_index(conn, "chat_conversations", "idx_chat_participants", "buyer_id,seller_id,updated_at")
             self._ensure_index(conn, "orders", "idx_orders_payment_invoice", "payment_invoice", unique=True)
+            self._ensure_index(conn, "orders", "idx_orders_payment_expiry", "payment_status,created_at")
         self._initialized = True
 
     @staticmethod

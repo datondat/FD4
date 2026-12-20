@@ -1,9 +1,10 @@
 """Buyer storefront workflows: browse, cart, checkout, and reviews."""
 import html
+import tkinter as tk
 import tempfile
 import webbrowser
 from pathlib import Path
-from tkinter import messagebox, simpledialog
+from tkinter import messagebox, simpledialog, ttk
 from urllib.parse import urlencode
 
 from ..api_client import ApiError
@@ -89,30 +90,67 @@ class BuyerController:
             self.window.account_controller.login()
             return
         lines = list(self.cart.values())
-        summary = "\n".join(f"• {line['product_name']} × {line['quantity']}" for line in lines)
         total = sum(line["price"] * line["quantity"] for line in lines)
-        if not messagebox.askyesno("Xác nhận đơn hàng", f"{summary}\n\nTạm tính: {total:,.0f} ₫\n\nTiếp tục nhập thông tin nhận hàng?", parent=self.window):
-            return
-        address = simpledialog.askstring("Địa chỉ giao hàng", "Nhập địa chỉ nhận hàng:", parent=self.window)
-        if not address or len(address.strip()) < 5:
-            return
-        phone = simpledialog.askstring("Số điện thoại", "Nhập số điện thoại nhận hàng:", parent=self.window)
-        if not phone or len(phone.strip()) < 8:
-            return
-        payload = {"items": [{"product_id": line["product_id"], "quantity": line["quantity"]} for line in lines], "shipping_address": address.strip(), "phone": phone.strip()}
-        try:
-            order = self.window.api.request("/orders", "POST", payload)
-            payment = order["payment"]
-            inputs = "\n".join(f'<input type="hidden" name="{html.escape(str(key), quote=True)}" value="{html.escape(str(value), quote=True)}">' for key, value in payment["fields"].items())
-            page = f'<!doctype html><html lang="vi"><meta charset="utf-8"><title>Chuyển tới thanh toán</title><body><form id="pay" method="post" action="{html.escape(payment["action"], quote=True)}">{inputs}</form><p>Đang chuyển tới cổng thanh toán SePay…</p><script>document.getElementById("pay").submit()</script></body></html>'
-            payment_file = Path(tempfile.gettempdir()) / f"la-fashion-payment-{order['id']}.html"
-            payment_file.write_text(page, encoding="utf-8")
-            webbrowser.open(payment_file.as_uri())
-            self.refresh_products()
-            self.window.order_controller.refresh_orders()
-            messagebox.showinfo("Đơn hàng đã tạo", f"Đơn #{order['id']} · {order['total']:,.0f} ₫. Hoàn tất thanh toán trên trình duyệt; trạng thái sẽ cập nhật sau khi SePay xác nhận.", parent=self.window)
-        except ApiError as exc:
-            messagebox.showerror("Không đặt được hàng", str(exc), parent=self.window)
+        dialog = tk.Toplevel(self.window)
+        dialog.title("Xác nhận và thanh toán")
+        dialog.configure(bg="#f4f1ec")
+        dialog.transient(self.window)
+        dialog.grab_set()
+        dialog.resizable(False, False)
+        dialog.geometry("560x650")
+
+        card = ttk.Frame(dialog, padding=24, style="Section.TFrame")
+        card.pack(fill="both", expand=True, padx=16, pady=16)
+        ttk.Label(card, text="HOÀN TẤT ĐẶT HÀNG", style="Sub.TLabel").pack(anchor="w")
+        ttk.Label(card, text="Thông tin giao hàng", style="DialogTitle.TLabel").pack(anchor="w", pady=(3, 14))
+        summary = tk.Frame(card, bg="#faf8f5", padx=12, pady=8)
+        summary.pack(fill="x", pady=(0, 14))
+        for line in lines:
+            tk.Label(summary, text=f"{line['product_name']}  × {line['quantity']}", bg="#faf8f5", fg="#403a34", anchor="w", font=("Segoe UI", 9)).pack(fill="x", pady=3)
+        tk.Label(summary, text=f"Tổng cộng: {total:,.0f} ₫", bg="#faf8f5", fg="#d94b32", anchor="w", font=("Segoe UI", 11, "bold")).pack(fill="x", pady=(8, 3))
+        ttk.Label(card, text="Địa chỉ giao hàng").pack(anchor="w", pady=(6, 4))
+        address_var = tk.StringVar()
+        address_entry = ttk.Entry(card, textvariable=address_var, width=58)
+        address_entry.pack(fill="x", ipady=6)
+        ttk.Label(card, text="Số điện thoại nhận hàng").pack(anchor="w", pady=(13, 4))
+        phone_var = tk.StringVar()
+        ttk.Entry(card, textvariable=phone_var, width=58).pack(fill="x", ipady=6)
+        payment = tk.Frame(card, bg="#edf5ee", padx=12, pady=11)
+        payment.pack(fill="x", pady=16)
+        tk.Label(payment, text="Thanh toán qua SePay", bg="#edf5ee", fg="#315f3f", font=("Segoe UI", 10, "bold"), anchor="w").pack(fill="x")
+        tk.Label(payment, text="Bạn sẽ chuyển tới trang thanh toán sau khi tạo đơn.", bg="#edf5ee", fg="#5e7061", font=("Segoe UI", 8), anchor="w").pack(fill="x", pady=(3, 0))
+
+        def submit_order():
+            address, phone = address_var.get().strip(), phone_var.get().strip()
+            if len(address) < 5 or len(phone) < 8:
+                messagebox.showwarning("Thiếu thông tin", "Vui lòng nhập địa chỉ (ít nhất 5 ký tự) và số điện thoại hợp lệ.", parent=dialog)
+                return
+            payload = {"items": [{"product_id": line["product_id"], "quantity": line["quantity"]} for line in lines], "shipping_address": address, "phone": phone}
+            try:
+                order = self.window.api.request("/orders", "POST", payload)
+                self._open_payment(order)
+                self.cart.clear()
+                self.update_cart_summary()
+                dialog.destroy()
+                self.refresh_products()
+                self.window.order_controller.refresh_orders()
+                messagebox.showinfo("Đơn hàng đã tạo", f"Đơn #{order['id']} · {order['total']:,.0f} ₫. Hoàn tất thanh toán trên trang SePay.", parent=self.window)
+            except ApiError as exc:
+                messagebox.showerror("Không đặt được hàng", str(exc), parent=dialog)
+
+        buttons = ttk.Frame(card, style="Section.TFrame")
+        buttons.pack(fill="x", side="bottom", pady=(10, 0))
+        ttk.Button(buttons, text="Quay lại", command=dialog.destroy).pack(side="left")
+        ttk.Button(buttons, text="Tạo đơn và thanh toán", style="Accent.TButton", command=submit_order).pack(side="right")
+        address_entry.focus_set()
+
+    def _open_payment(self, order):
+        payment = order["payment"]
+        inputs = "\n".join(f'<input type="hidden" name="{html.escape(str(key), quote=True)}" value="{html.escape(str(value), quote=True)}">' for key, value in payment["fields"].items())
+        page = f'<!doctype html><html lang="vi"><meta charset="utf-8"><title>Thanh toán đơn hàng #{order["id"]}</title><body><form id="pay" method="post" action="{html.escape(payment["action"], quote=True)}">{inputs}</form><p>Đang mở cổng thanh toán SePay…</p><script>document.getElementById("pay").submit()</script></body></html>'
+        payment_file = Path(tempfile.gettempdir()) / f"la-fashion-payment-{order['id']}.html"
+        payment_file.write_text(page, encoding="utf-8")
+        webbrowser.open(payment_file.as_uri())
 
     def review_product(self):
         item = self.selected_product()

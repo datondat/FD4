@@ -55,19 +55,40 @@ class AuthService:
             raise HTTPException(401, "Phiên đăng nhập không hợp lệ hoặc đã hết hạn", headers={"WWW-Authenticate": "Bearer"})
 
     def register(self, body):
-        if body.account_type == "seller":
-            raise HTTPException(403, "Cửa hàng này chỉ có một người bán; tài khoản mới chỉ dành cho người mua")
         email = body.email.strip().lower()
         if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or not body.full_name.strip():
             raise HTTPException(422, "Email hoặc họ tên không hợp lệ")
+        recovery_code = secrets.token_urlsafe(32)
         try:
             with self.db.connect() as conn:
-                cur = conn.execute("INSERT INTO users(email,full_name,password_hash,role) VALUES(%s,%s,%s,'customer')", (email, body.full_name.strip(), self.hash_password(body.password)))
+                cur = conn.execute("INSERT INTO users(email,full_name,password_hash,role,recovery_code_hash) VALUES(%s,%s,%s,'customer',%s)", (email, body.full_name.strip(), self.hash_password(body.password), self.hash_recovery_code(recovery_code)))
                 user_id = cur.lastrowid
         except pymysql.err.IntegrityError as exc:
             raise HTTPException(409, "Email này đã được đăng ký") from exc
         user = self.db.user_payload(user_id)
-        return {"access_token": self.create_token(user), "token_type": "bearer", "user": user}
+        return {"access_token": self.create_token(user), "token_type": "bearer", "user": user, "recovery_code": recovery_code}
+
+    @staticmethod
+    def hash_recovery_code(code: str) -> str:
+        return hashlib.sha256(code.strip().encode("utf-8")).hexdigest()
+
+    def create_recovery_code(self, user: dict):
+        code = secrets.token_urlsafe(32)
+        with self.db.connect() as conn:
+            conn.execute("UPDATE users SET recovery_code_hash=%s WHERE id=%s", (self.hash_recovery_code(code), user["id"]))
+        return {"recovery_code": code}
+
+    def recover_password(self, body):
+        email = body.email.strip().lower()
+        candidate_hash = self.hash_recovery_code(body.recovery_code)
+        with self.db.connect() as conn:
+            row = conn.execute("SELECT id,recovery_code_hash FROM users WHERE email=%s", (email,)).fetchone()
+            expected_hash = row["recovery_code_hash"] if row and row["recovery_code_hash"] else "0" * 64
+            if not hmac.compare_digest(candidate_hash, expected_hash) or not row or not row["recovery_code_hash"]:
+                raise HTTPException(400, "Email hoặc mã khôi phục không đúng")
+            next_code = secrets.token_urlsafe(32)
+            conn.execute("UPDATE users SET password_hash=%s,recovery_code_hash=%s WHERE id=%s", (self.hash_password(body.new_password), self.hash_recovery_code(next_code), row["id"]))
+        return {"message": "Đã đổi mật khẩu. Hãy lưu mã khôi phục mới ở nơi an toàn.", "recovery_code": next_code}
 
     def login(self, body):
         with self.db.connect() as conn:

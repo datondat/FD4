@@ -73,7 +73,8 @@ class Database:
                 email VARCHAR(190) NOT NULL UNIQUE,
                 full_name VARCHAR(255) NOT NULL,
                 password_hash VARCHAR(255) NOT NULL,
-                role VARCHAR(20) NOT NULL
+                role VARCHAR(20) NOT NULL,
+                recovery_code_hash CHAR(64) NULL
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci""",
             """CREATE TABLE IF NOT EXISTS seller_profiles (
                 user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
@@ -153,6 +154,7 @@ class Database:
                 conn.execute(statement)
             self._ensure_column(conn, "products", "seller_id", "BIGINT UNSIGNED NULL")
             self._ensure_column(conn, "products", "image_embedding", "MEDIUMTEXT NULL")
+            self._ensure_column(conn, "users", "recovery_code_hash", "CHAR(64) NULL")
             for name, definition in (
                 ("payment_status", "VARCHAR(30) NOT NULL DEFAULT 'unpaid'"),
                 ("payment_method", "VARCHAR(30) NOT NULL DEFAULT 'sepay'"),

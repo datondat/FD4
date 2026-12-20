@@ -1,5 +1,5 @@
 """Validated API request and response models."""
-from typing import Literal, Optional
+from typing import Optional
 from pydantic import BaseModel, Field
 
 
@@ -25,13 +25,17 @@ class RegisterIn(BaseModel):
     email: str = Field(min_length=5, max_length=254)
     password: str = Field(min_length=8, max_length=128)
     full_name: str = Field(min_length=1, max_length=120)
-    account_type: Literal["customer", "seller"] = "customer"
-    store_name: Optional[str] = Field(default=None, max_length=120)
 
 
 class LoginIn(BaseModel):
     email: str
     password: str
+
+
+class PasswordRecoveryIn(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+    recovery_code: str = Field(min_length=20, max_length=100)
+    new_password: str = Field(min_length=8, max_length=128)
 
 
 class ReviewIn(BaseModel):

@@ -83,22 +83,7 @@ class BuyerController:
         item = item or self.selected_product(False)
         if not item:
             return
-        description = item.get("description") or "Chưa có mô tả sản phẩm."
-        image = "Có ảnh sản phẩm" if item.get("image_url") else "Chưa có ảnh sản phẩm"
-        text = (f"{item['name']}\n{item['category']} · {item['price']:,.0f} ₫ · Còn {item['stock']} sản phẩm\n"
-                f"Đánh giá: ★ {item.get('average_rating', 0):.1f} ({item.get('review_count', 0)} lượt) · {image}\n\n{description}")
-        self.window.store_view.details.configure(state="normal")
-        self.window.store_view.details.delete("1.0", "end")
-        self.window.store_view.details.insert("1.0", text)
-        self.window.store_view.details.configure(state="disabled")
-        self._show_product_image(item)
-
-    def _show_product_image(self, item):
-        view = self.window.store_view
-        image_label = view.card_image_labels.get(item["id"])
-        photo = getattr(image_label, "image", None)
-        view.product_image.configure(image=photo or "", text="" if photo else ("Đang tải ảnh…" if item.get("image_url") else "Chưa có ảnh"))
-        view.product_image.image = photo
+        self.window.store_view.show_product_details(item)
 
     def chat_selected(self, item=None):
         item = item or self.selected_product()
@@ -118,13 +103,14 @@ class BuyerController:
             return
         self.cart[item["id"]] = {"product_id": item["id"], "product_name": item["name"], "price": item["price"], "quantity": current + 1}
         self.update_cart_summary()
+        self.open_cart()
 
     def update_cart_summary(self):
         self._save_cart()
         lines = list(self.cart.values())
         quantity = sum(line["quantity"] for line in lines)
         total = sum(line["price"] * line["quantity"] for line in lines)
-        self.window.store_view.cart_summary.configure(text=f"Giỏ hàng: {quantity} sản phẩm · Tạm tính {total:,.0f} ₫")
+        self.window.store_view.cart_summary.configure(text=f"Giỏ · {quantity} món · {total:,.0f} ₫")
 
     def open_cart(self):
         if self.cart_dialog is not None and self.cart_dialog.winfo_exists():
@@ -161,6 +147,7 @@ class BuyerController:
         x = self.window.winfo_rootx() + (self.window.winfo_width() - dialog.winfo_width()) // 2
         y = self.window.winfo_rooty() + (self.window.winfo_height() - dialog.winfo_height()) // 2
         dialog.geometry(f"+{x}+{y}")
+        dialog.lift()
 
     def _render_cart_dialog(self):
         if not self.cart_dialog or not self.cart_dialog.winfo_exists():

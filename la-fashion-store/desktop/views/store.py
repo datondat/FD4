@@ -31,6 +31,7 @@ class StoreView(ttk.Frame):
         self.card_image_labels = {}
         self.image_loader = ThreadPoolExecutor(max_workers=4, thread_name_prefix="la-product-image")
         self.selected_id = None
+        self.quick_view = None
         self._build()
 
     def _build(self):
@@ -54,11 +55,12 @@ class StoreView(ttk.Frame):
         self.category_box.bind("<<ComboboxSelected>>", lambda _event: self.controller.refresh_products())
         RoundedButton(toolbar, text="Tìm kiếm", command=self.controller.refresh_products, primary=True, parent_bg=CARD, height=37).pack(side="left")
         ttk.Button(toolbar, text="Làm mới", command=self._clear_filters).pack(side="left", padx=(7, 0))
+        self.cart_summary = tk.Label(toolbar, text="Giỏ · 0 món · 0 ₫", bg=CARD, fg=ACCENT, font=("Segoe UI", 9, "bold"))
+        self.cart_summary.pack(side="right", padx=(10, 0))
+        ttk.Button(toolbar, text="Xem giỏ hàng", command=self.controller.open_cart).pack(side="right")
 
-        body = tk.Frame(self, bg=BG)
-        body.pack(fill="both", expand=True)
-        gallery = tk.Frame(body, bg=BG)
-        gallery.pack(side="left", fill="both", expand=True, padx=(0, 14))
+        gallery = tk.Frame(self, bg=BG)
+        gallery.pack(fill="both", expand=True)
         self.canvas = tk.Canvas(gallery, bg=BG, bd=0, highlightthickness=0)
         self.scrollbar = ttk.Scrollbar(gallery, orient="vertical", command=self.canvas.yview)
         self.grid_frame = tk.Frame(self.canvas, bg=BG)
@@ -70,28 +72,6 @@ class StoreView(ttk.Frame):
         self.canvas.bind("<Configure>", self._resize_gallery)
         self.canvas.bind_all("<MouseWheel>", self._wheel)
 
-        side = tk.Frame(body, bg=CARD, width=278, padx=15, pady=15, highlightthickness=1, highlightbackground="#e8e4dd")
-        side.pack(side="right", fill="y")
-        side.pack_propagate(False)
-        tk.Label(side, text="CHI TIẾT SẢN PHẨM", bg=CARD, fg=MUTED, font=("Segoe UI", 8, "bold")).pack(anchor="w", pady=(1, 9))
-        self.product_image = tk.Label(side, text="Chọn sản phẩm", bg="#f2eee8", fg=MUTED, width=30, height=12, font=("Segoe UI", 9))
-        self.product_image.pack(fill="x", pady=(0, 12))
-        self.details = tk.Text(side, height=8, wrap="word", relief="flat", bg=CARD, fg=INK, font=("Segoe UI", 9), padx=0, pady=2, state="disabled")
-        self.details.pack(fill="both", expand=True)
-        actions = tk.Frame(side, bg=CARD)
-        actions.pack(fill="x", pady=(10, 0))
-        RoundedButton(actions, text="Thêm vào giỏ", command=self.controller.add_to_cart, primary=True, parent_bg=CARD, height=39).pack(fill="x", pady=(0, 6))
-        ttk.Button(actions, text="Đánh giá sản phẩm", command=self.controller.review_product).pack(fill="x", pady=3)
-        ttk.Button(actions, text="Chat với người bán", command=self.controller.chat_selected).pack(fill="x", pady=3)
-        ttk.Separator(side).pack(fill="x", pady=12)
-        self.cart_summary = tk.Label(side, text="Giỏ hàng · 0 sản phẩm · 0 ₫", bg=CARD, fg=ACCENT, font=("Segoe UI", 9, "bold"), anchor="w")
-        self.cart_summary.pack(fill="x", pady=(0, 8))
-        row = tk.Frame(side, bg=CARD)
-        row.pack(fill="x")
-        ttk.Button(row, text="Xem giỏ", command=self.controller.open_cart).pack(side="left", fill="x", expand=True, padx=(0, 5))
-        RoundedButton(row, text="Thanh toán", command=self.controller.checkout, primary=True, parent_bg=CARD, height=36).pack(side="left", fill="x", expand=True)
-        self._set_details("Chọn một sản phẩm để xem thông tin, đánh giá và tình trạng hàng.")
-
     def _sync_scrollregion(self, _event=None):
         self.canvas.configure(scrollregion=self.canvas.bbox("all"))
 
@@ -102,7 +82,7 @@ class StoreView(ttk.Frame):
     def _layout_cards(self, width):
         if not self.cards:
             return
-        columns = max(2, min(4, width // 225))
+        columns = max(2, min(4, width // 250))
         for index, card in enumerate(self.cards.values()):
             card.grid(row=index // columns, column=index % columns, sticky="nsew", padx=6, pady=6)
         for column in range(columns):
@@ -131,8 +111,6 @@ class StoreView(ttk.Frame):
             tk.Label(self.grid_frame, text="Chưa tìm thấy sản phẩm phù hợp.", bg=BG, fg=MUTED, font=("Segoe UI", 11)).grid(row=0, column=0, sticky="w", padx=14, pady=25)
         self._layout_cards(max(1, self.canvas.winfo_width()))
         self.canvas.yview_moveto(0)
-        self._set_details("Chọn một sản phẩm để xem thông tin, đánh giá và tình trạng hàng.")
-        self.product_image.configure(image="", text="Chọn sản phẩm")
 
     def _create_card(self, product):
         product_id = product["id"]
@@ -159,34 +137,12 @@ class StoreView(ttk.Frame):
         if product.get("image_url"):
             self._load_card_image(product, image)
 
-    def _load_card_image(self, product, label):
-        image_url = product.get("image_url") or ""
-        api_url = self.controller.window.api.base_url
-        url = image_url if image_url.startswith(("http://", "https://")) else urljoin(api_url.rsplit("/api", 1)[0] + "/", image_url.lstrip("/"))
-
-        def fetch():
-            try:
-                with urlopen(url, timeout=6) as response:
-                    source = Image.open(io.BytesIO(response.read())).convert("RGB")
-                    image = ImageOps.fit(source, (230, 205), method=Image.Resampling.LANCZOS)
-                try:
-                    self.after(0, lambda: self._apply_image(label, image))
-                except (RuntimeError, tk.TclError):
-                    pass
-            except (OSError, URLError, ValueError):
-                pass
-
-        self.image_loader.submit(fetch)
-
     def _apply_image(self, label, image):
         if not label.winfo_exists():
             return
         photo = ImageTk.PhotoImage(image)
         label.configure(image=photo, text="", height=190)
         label.image = photo
-        if self.selected_id == getattr(label, "product_id", None):
-            self.product_image.configure(image=photo, text="")
-            self.product_image.image = photo
 
     def select_product(self, product_id):
         item = next((product for product in self.products if int(product["id"]) == int(product_id)), None)
@@ -196,17 +152,113 @@ class StoreView(ttk.Frame):
         for card_id, card in self.cards.items():
             card.configure(highlightbackground="#d84b32" if card_id == self.selected_id else "#e8e4dd", highlightthickness=2 if card_id == self.selected_id else 1)
         self.controller.show_details(item)
-        image_label = self.card_image_labels.get(self.selected_id)
-        photo = getattr(image_label, "image", None)
-        if photo:
-            self.product_image.configure(image=photo, text="")
-            self.product_image.image = photo
-        else:
-            self.product_image.configure(image="", text="Đang tải ảnh…" if item.get("image_url") else "Chưa có ảnh")
         return item
 
-    def _set_details(self, value):
-        self.details.configure(state="normal")
-        self.details.delete("1.0", "end")
-        self.details.insert("1.0", value)
-        self.details.configure(state="disabled")
+    def show_product_details(self, product):
+        if self.quick_view is None or not self.quick_view.winfo_exists():
+            self.quick_view = tk.Toplevel(self.winfo_toplevel())
+            self.quick_view.title("Chi tiết sản phẩm · LA Fashion")
+            self.quick_view.configure(bg=BG)
+            self.quick_view.transient(self.winfo_toplevel())
+            self.quick_view.minsize(760, 590)
+            self.quick_view.geometry("900x690")
+            self.quick_view.protocol("WM_DELETE_WINDOW", self._close_quick_view)
+        dialog = self.quick_view
+        for child in dialog.winfo_children():
+            child.destroy()
+        shell = tk.Frame(dialog, bg=CARD, padx=22, pady=18)
+        shell.pack(fill="both", expand=True, padx=12, pady=12)
+        top = tk.Frame(shell, bg=CARD)
+        top.pack(fill="x", pady=(0, 12))
+        tk.Label(top, text="CHI TIẾT SẢN PHẨM", bg=CARD, fg=ACCENT, font=("Segoe UI", 8, "bold")).pack(side="left")
+        ttk.Button(top, text="Đóng", command=self._close_quick_view).pack(side="right")
+
+        hero = tk.Frame(shell, bg=CARD)
+        hero.pack(fill="x")
+        image_box = tk.Frame(hero, bg="#f0ece6", width=290, height=260)
+        image_box.pack(side="left", padx=(0, 20))
+        image_box.pack_propagate(False)
+        photo_label = tk.Label(image_box, text="Đang tải ảnh…" if product.get("image_url") else "Chưa có ảnh", bg="#f0ece6", fg=MUTED, font=("Segoe UI", 10))
+        photo_label.product_id = product["id"]
+        photo_label.pack(fill="both", expand=True)
+        cached = getattr(self.card_image_labels.get(product["id"]), "image", None)
+        if cached:
+            photo_label.configure(image=cached, text="")
+            photo_label.image = cached
+        elif product.get("image_url"):
+            self._load_card_image(product, photo_label, (280, 250))
+
+        copy = tk.Frame(hero, bg=CARD)
+        copy.pack(side="left", fill="both", expand=True, anchor="n")
+        tk.Label(copy, text=product["name"], bg=CARD, fg=INK, font=("Georgia", 20, "bold"), wraplength=480, justify="left", anchor="w").pack(fill="x", pady=(2, 10))
+        tk.Label(copy, text=f'{product["price"]:,.0f} ₫', bg=CARD, fg=ACCENT, font=("Segoe UI", 17, "bold"), anchor="w").pack(fill="x")
+        tk.Label(copy, text=f'{product["category"]}   ·   ★ {product.get("average_rating", 0):.1f} ({product.get("review_count", 0)} đánh giá)   ·   Còn {product["stock"]}', bg=CARD, fg=MUTED, font=("Segoe UI", 9), anchor="w", wraplength=470, justify="left").pack(fill="x", pady=(7, 12))
+        description = product.get("description") or "Sản phẩm thời trang LA Fashion. Nhắn cho cửa hàng nếu bạn cần tư vấn thêm."
+        if len(description) > 340:
+            description = description[:337].rstrip() + "…"
+        tk.Label(copy, text=description, bg=CARD, fg="#514c45", font=("Segoe UI", 10), wraplength=470, justify="left", anchor="nw").pack(fill="x", pady=(0, 14))
+        buttons = tk.Frame(copy, bg=CARD)
+        buttons.pack(anchor="w")
+        RoundedButton(buttons, text="Thêm vào giỏ", command=lambda item=product: self.controller.add_to_cart(item), primary=True, parent_bg=CARD, height=39).pack(side="left")
+        ttk.Button(buttons, text="Đánh giá", command=lambda item=product: self.controller.review_product(item)).pack(side="left", padx=(8, 0))
+        ttk.Button(buttons, text="Chat tư vấn", command=lambda item=product: self.controller.chat_selected(item)).pack(side="left", padx=(8, 0))
+
+        ttk.Separator(shell).pack(fill="x", pady=16)
+        tk.Label(shell, text="Có thể bạn cũng thích", bg=CARD, fg=INK, font=("Georgia", 15, "bold")).pack(anchor="w", pady=(0, 10))
+        related = [item for item in self.products if item["id"] != product["id"] and item.get("category") == product.get("category")]
+        related += [item for item in self.products if item["id"] != product["id"] and item not in related]
+        related = related[:3]
+        suggestions = tk.Frame(shell, bg=CARD)
+        suggestions.pack(fill="x")
+        if not related:
+            tk.Label(suggestions, text="Chưa có sản phẩm tương tự để gợi ý.", bg=CARD, fg=MUTED, font=("Segoe UI", 9)).pack(anchor="w")
+        for column, item in enumerate(related):
+            card = tk.Frame(suggestions, bg="#faf9f6", padx=9, pady=9, highlightthickness=1, highlightbackground="#ece8e1")
+            card.grid(row=0, column=column, sticky="nsew", padx=(0 if column == 0 else 8, 0))
+            suggestions.grid_columnconfigure(column, weight=1, uniform="suggestion")
+            thumb = tk.Label(card, text="LA FASHION", bg="#efebe5", fg="#aaa196", height=4, font=("Georgia", 9, "bold"))
+            thumb.product_id = item["id"]
+            thumb.pack(fill="x", pady=(0, 7))
+            if item.get("image_url"):
+                self._load_card_image(item, thumb, (190, 90))
+            name = tk.Label(card, text=item["name"], bg="#faf9f6", fg=INK, font=("Segoe UI", 9, "bold"), anchor="w", justify="left", wraplength=210)
+            name.pack(fill="x")
+            price = tk.Label(card, text=f'{item["price"]:,.0f} ₫', bg="#faf9f6", fg=ACCENT, font=("Segoe UI", 9, "bold"), anchor="w")
+            price.pack(fill="x", pady=(4, 0))
+            for widget in (card, thumb, name, price):
+                widget.bind("<Button-1>", lambda _event, chosen=item: self.show_product_details(chosen))
+
+        dialog.update_idletasks()
+        self._center_dialog(dialog)
+        dialog.lift()
+
+    def _load_card_image(self, product, label, size=(230, 205)):
+        image_url = product.get("image_url") or ""
+        api_url = self.controller.window.api.base_url
+        url = image_url if image_url.startswith(("http://", "https://")) else urljoin(api_url.rsplit("/api", 1)[0] + "/", image_url.lstrip("/"))
+
+        def fetch():
+            try:
+                with urlopen(url, timeout=6) as response:
+                    source = Image.open(io.BytesIO(response.read())).convert("RGB")
+                    image = ImageOps.fit(source, size, method=Image.Resampling.LANCZOS)
+                try:
+                    self.after(0, lambda: self._apply_image(label, image))
+                except (RuntimeError, tk.TclError):
+                    pass
+            except (OSError, URLError, ValueError):
+                pass
+
+        self.image_loader.submit(fetch)
+
+    def _center_dialog(self, dialog):
+        width, height = dialog.winfo_width(), dialog.winfo_height()
+        root = self.winfo_toplevel()
+        x = root.winfo_rootx() + (root.winfo_width() - width) // 2
+        y = root.winfo_rooty() + (root.winfo_height() - height) // 2
+        dialog.geometry(f"+{max(0, x)}+{max(0, y)}")
+
+    def _close_quick_view(self):
+        if self.quick_view is not None and self.quick_view.winfo_exists():
+            self.quick_view.destroy()
+        self.quick_view = None

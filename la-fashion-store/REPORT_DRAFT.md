@@ -59,7 +59,7 @@ Backend chia trách nhiệm giữa `Database`, `AuthService`, `StoreService` và
 
 Luồng tìm kiếm ảnh trực tiếp: Client gửi ảnh multipart → API tiền xử lý ảnh và suy luận CNN → mô hình trả lớp dự đoán, xác suất và vector 128 chiều → API lấy ảnh sản phẩm thuộc 3 lớp ứng viên, so cosine giữa các vector, kết hợp xác suất lớp, xếp hạng và trả kết quả cùng thời gian xử lý. Vector ảnh sản phẩm được tạo lúc người bán đăng ảnh và lưu trong MySQL/MariaDB để truy vấn tiếp theo không phải tính lại. API bind lên giao diện mạng của máy chủ; Web/Desktop trên máy khách truy cập API bằng IP LAN. Database `la_fashion_store` trên XAMPP của máy chủ là nguồn dữ liệu dùng chung. API dùng truy vấn tham số hóa, mật khẩu băm PBKDF2-HMAC-SHA256, access token HMAC hết hạn sau 24 giờ, và giới hạn ảnh tải lên tối đa 8 MB. Tài khoản đăng ký có thể chọn người mua hoặc người bán; quản trị viên được tạo từ biến môi trường khi khởi chạy lần đầu.
 
-Tài khoản đăng ký có thể chọn người mua hoặc người bán; hồ sơ cửa hàng được lưu riêng, quản trị viên được tạo từ biến môi trường. Ảnh sản phẩm được chuẩn hóa và lưu trên máy chủ trong `data/uploads/products/`.
+Đăng ký công khai chỉ tạo tài khoản người mua; chủ cửa hàng/quản trị duy nhất được tạo hoặc nâng quyền theo `ADMIN_EMAIL`. Ảnh sản phẩm được chuẩn hóa và lưu trên máy chủ trong `data/uploads/products/`. CSV demo hiện cung cấp 200 mặt hàng, 20 mẫu cho mỗi lớp, lấy từ ảnh train và được tạo lại bằng `tools/build_training_catalog.py`.
 
 ## 4. Mô hình AI và cách huấn luyện
 
@@ -97,8 +97,9 @@ Lớp 6 (áo sơ mi) yếu nhất; confusion matrix cho thấy 24/60 ảnh lớp
 ## 5. Chức năng hiện thực
 
 - Backend: đăng ký/đăng nhập, phân quyền người mua/người bán/quản trị viên, CRUD sản phẩm theo chủ sở hữu, tải ảnh sản phẩm, đánh giá và phản hồi, tạo đơn và tìm kiếm bằng ảnh.
-- Web: người bán đăng sản phẩm kèm ảnh và phản hồi đánh giá; người mua đánh giá sản phẩm; danh sách/lọc/tìm sản phẩm, giỏ hàng, đặt hàng và tìm kiếm bằng ảnh qua LAN.
-- Desktop Python/Tkinter: đăng nhập, tra cứu/lọc và CRUD sản phẩm theo vai trò, xem danh sách/chi tiết đơn hàng, xem trước ảnh và nhận diện danh mục qua API.
+- Web: người bán đăng sản phẩm kèm ảnh và phản hồi đánh giá; người mua đánh giá sản phẩm; danh sách/lọc/tìm sản phẩm, giỏ hàng, đặt hàng, checkout/IPN SePay và tìm kiếm bằng ảnh qua LAN.
+- Desktop Python/Tkinter: đăng nhập/đăng ký/khôi phục mật khẩu bằng mã bảo mật; cửa hàng dạng lưới ảnh, hộp thoại chi tiết và sản phẩm tương tự; giỏ hàng, checkout, đơn hàng, chat, tìm bằng ảnh; chủ cửa hàng quản lý sản phẩm, ảnh và phản hồi đánh giá.
+- Dữ liệu demo: 200 sản phẩm, chia đều cho 10 lớp, kèm ảnh được chọn từ tập train. Ảnh nguồn 28×28 được đặt lên nền vuông 512×512 để giao diện hiển thị ổn định; độ phân giải tăng không bổ sung chi tiết ảnh thật.
 - Huấn luyện: đọc trực tiếp các CSV train/dev/test, lưu checkpoint và sinh báo cáo chỉ số.
 
 ## 6. Chạy hệ thống
@@ -120,7 +121,7 @@ Trên máy chủ, bật MySQL trong XAMPP, tạo database `la_fashion_store`, r�
 Trên máy khách cùng LAN, mở Web tại `http://<IP-máy-chủ>:5173`; Web gọi API trên cùng IP. Để chạy Desktop trên máy khách, cài `requirements-desktop.txt`, mở `start_desktop.bat`, bấm **Máy chủ** và nhập `http://<IP-máy-chủ>:8000/api`. Địa chỉ được lưu riêng trên từng máy.
 ## 7. Giới hạn và công việc còn lại
 
-Ảnh 28×28 xám phù hợp bài toán benchmark nhưng không phản ánh ảnh chụp hàng hóa độ phân giải cao, ánh sáng và nền cửa hàng. Giỏ hàng lưu trong trình duyệt; API tạo đơn và trừ tồn kho, nhưng chưa tích hợp thanh toán/giao vận. Trước buổi demo cần chạy thử toàn luồng trên máy đích. Nếu hướng tới tìm kiếm thương mại thực tế, cần bổ sung ảnh sản phẩm màu/độ phân giải cao và tích hợp cổng thanh toán/giao vận trước khi triển khai công khai.
+Ảnh train 28×28 xám phù hợp bài toán benchmark nhưng không phản ánh ảnh chụp hàng hóa độ phân giải cao, ánh sáng và nền cửa hàng. Bộ 200 ảnh demo được phóng mượt lên khung vuông 512×512 để tránh biến dạng trong giao diện; phần phóng không thể phục hồi chi tiết đã thiếu ở ảnh gốc. Hệ thống đã có checkout SePay/IPN; cần chạy thử sandbox và toàn luồng trên máy đích. Nếu hướng tới tìm kiếm thương mại thực tế, cần thay ảnh demo bằng ảnh sản phẩm màu/độ phân giải cao có nhãn chính xác, đồng thời duy trì sao lưu database và thư mục ảnh.
 
 ## 8. Kết luận
 

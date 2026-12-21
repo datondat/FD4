@@ -64,7 +64,15 @@ Trong Terminal thứ ba tại thư mục dự án, chạy:
 python tools/import_products.py sample_data/products.csv --email admin@local.test
 ```
 
-Khi hỏi mật khẩu, nhập `DemoAdmin2026!` (mật khẩu quản trị khai báo ở cấu hình chạy API). Bộ demo có 30 sản phẩm, 3 sản phẩm cho mỗi danh mục AI và 30 ảnh thử. Ảnh là ảnh thời trang 28×28 trong bộ dữ liệu huấn luyện được phóng to để kiểm tra phân loại/tìm kiếm ảnh; chúng không phải ảnh chụp thương mại.
+Khi hỏi mật khẩu, nhập `DemoAdmin2026!` (mật khẩu quản trị khai báo ở cấu hình chạy API). Bộ demo hiện có 200 sản phẩm, chia đều 20 sản phẩm cho mỗi danh mục AI. Ảnh được lấy trực tiếp từ tập train trong `data/source_dataset.zip`, sau đó chuyển sang khung vuông 512×512 trên nền sáng để giao diện hiển thị đồng nhất. Ảnh gốc chỉ có 28×28 điểm ảnh xám nên vẫn là silhouette demo, không phải ảnh chụp thương mại và không có thêm chi tiết thật sau khi phóng.
+
+Để tạo lại bộ CSV và ảnh từ archive huấn luyện, chạy từ thư mục gốc dự án:
+
+```powershell
+python tools/build_training_catalog.py
+```
+
+Script sẽ tạo lại `sample_data/products.csv` cùng 200 file trong `sample_data/images/catalog/`. CSV mẫu cũ 30 sản phẩm được giữ ở `sample_data/products_30.csv`.
 
 Việc import gửi từng sản phẩm và ảnh qua API, lưu ảnh trong `data/uploads/products/`, ghi sản phẩm vào MySQL, và tạo embedding để thử tìm kiếm bằng ảnh. Không cần tự chạy câu lệnh INSERT cho từng sản phẩm.
 

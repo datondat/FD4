@@ -1,31 +1,201 @@
 ﻿name,category_id,price,stock,description,image
-Áo thun/áo kiểu mẫu 01,0,134000,11,Sản phẩm dữ liệu demo danh mục Áo thun/áo kiểu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_0_1.png
-Áo thun/áo kiểu mẫu 02,0,139000,12,Sản phẩm dữ liệu demo danh mục Áo thun/áo kiểu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_0_2.png
-Áo thun/áo kiểu mẫu 03,0,144000,13,Sản phẩm dữ liệu demo danh mục Áo thun/áo kiểu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_0_3.png
-Quần dài mẫu 01,1,151000,11,Sản phẩm dữ liệu demo danh mục Quần dài. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_1_1.png
-Quần dài mẫu 02,1,156000,12,Sản phẩm dữ liệu demo danh mục Quần dài. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_1_2.png
-Quần dài mẫu 03,1,161000,13,Sản phẩm dữ liệu demo danh mục Quần dài. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_1_3.png
-Áo chui đầu mẫu 01,2,168000,11,Sản phẩm dữ liệu demo danh mục Áo chui đầu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_2_1.png
-Áo chui đầu mẫu 02,2,173000,12,Sản phẩm dữ liệu demo danh mục Áo chui đầu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_2_2.png
-Áo chui đầu mẫu 03,2,178000,13,Sản phẩm dữ liệu demo danh mục Áo chui đầu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_2_3.png
-Váy mẫu 01,3,185000,11,Sản phẩm dữ liệu demo danh mục Váy. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_3_1.png
-Váy mẫu 02,3,190000,12,Sản phẩm dữ liệu demo danh mục Váy. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_3_2.png
-Váy mẫu 03,3,195000,13,Sản phẩm dữ liệu demo danh mục Váy. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_3_3.png
-Áo khoác mẫu 01,4,202000,11,Sản phẩm dữ liệu demo danh mục Áo khoác. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_4_1.png
-Áo khoác mẫu 02,4,207000,12,Sản phẩm dữ liệu demo danh mục Áo khoác. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_4_2.png
-Áo khoác mẫu 03,4,212000,13,Sản phẩm dữ liệu demo danh mục Áo khoác. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_4_3.png
-Xăng-đan mẫu 01,5,219000,11,Sản phẩm dữ liệu demo danh mục Xăng-đan. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_5_1.png
-Xăng-đan mẫu 02,5,224000,12,Sản phẩm dữ liệu demo danh mục Xăng-đan. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_5_2.png
-Xăng-đan mẫu 03,5,229000,13,Sản phẩm dữ liệu demo danh mục Xăng-đan. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_5_3.png
-Áo sơ mi mẫu 01,6,236000,11,Sản phẩm dữ liệu demo danh mục Áo sơ mi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_6_1.png
-Áo sơ mi mẫu 02,6,241000,12,Sản phẩm dữ liệu demo danh mục Áo sơ mi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_6_2.png
-Áo sơ mi mẫu 03,6,246000,13,Sản phẩm dữ liệu demo danh mục Áo sơ mi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_6_3.png
-Giày thể thao mẫu 01,7,253000,11,Sản phẩm dữ liệu demo danh mục Giày thể thao. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_7_1.png
-Giày thể thao mẫu 02,7,258000,12,Sản phẩm dữ liệu demo danh mục Giày thể thao. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_7_2.png
-Giày thể thao mẫu 03,7,263000,13,Sản phẩm dữ liệu demo danh mục Giày thể thao. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_7_3.png
-Túi mẫu 01,8,270000,11,Sản phẩm dữ liệu demo danh mục Túi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_8_1.png
-Túi mẫu 02,8,275000,12,Sản phẩm dữ liệu demo danh mục Túi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_8_2.png
-Túi mẫu 03,8,280000,13,Sản phẩm dữ liệu demo danh mục Túi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_8_3.png
-Bốt cổ ngắn mẫu 01,9,287000,11,Sản phẩm dữ liệu demo danh mục Bốt cổ ngắn. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_9_1.png
-Bốt cổ ngắn mẫu 02,9,292000,12,Sản phẩm dữ liệu demo danh mục Bốt cổ ngắn. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_9_2.png
-Bốt cổ ngắn mẫu 03,9,297000,13,Sản phẩm dữ liệu demo danh mục Bốt cổ ngắn. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_9_3.png
+Áo thun/áo kiểu mẫu 001,0,119000,7,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_001.png
+Áo thun/áo kiểu mẫu 002,0,126000,10,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_002.png
+Áo thun/áo kiểu mẫu 003,0,133000,13,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_003.png
+Áo thun/áo kiểu mẫu 004,0,140000,16,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_004.png
+Áo thun/áo kiểu mẫu 005,0,147000,19,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_005.png
+Áo thun/áo kiểu mẫu 006,0,154000,22,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_006.png
+Áo thun/áo kiểu mẫu 007,0,161000,25,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_007.png
+Áo thun/áo kiểu mẫu 008,0,168000,6,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_008.png
+Áo thun/áo kiểu mẫu 009,0,175000,9,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_009.png
+Áo thun/áo kiểu mẫu 010,0,182000,12,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_010.png
+Áo thun/áo kiểu mẫu 011,0,189000,15,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_011.png
+Áo thun/áo kiểu mẫu 012,0,196000,18,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_012.png
+Áo thun/áo kiểu mẫu 013,0,203000,21,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_013.png
+Áo thun/áo kiểu mẫu 014,0,210000,24,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_014.png
+Áo thun/áo kiểu mẫu 015,0,217000,5,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_015.png
+Áo thun/áo kiểu mẫu 016,0,224000,8,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_016.png
+Áo thun/áo kiểu mẫu 017,0,231000,11,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_017.png
+Áo thun/áo kiểu mẫu 018,0,238000,14,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_018.png
+Áo thun/áo kiểu mẫu 019,0,245000,17,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_019.png
+Áo thun/áo kiểu mẫu 020,0,252000,20,Sản phẩm demo lớp Áo thun/áo kiểu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_0_020.png
+Quần dài mẫu 001,1,189000,14,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_001.png
+Quần dài mẫu 002,1,196000,17,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_002.png
+Quần dài mẫu 003,1,203000,20,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_003.png
+Quần dài mẫu 004,1,210000,23,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_004.png
+Quần dài mẫu 005,1,217000,4,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_005.png
+Quần dài mẫu 006,1,224000,7,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_006.png
+Quần dài mẫu 007,1,231000,10,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_007.png
+Quần dài mẫu 008,1,238000,13,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_008.png
+Quần dài mẫu 009,1,245000,16,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_009.png
+Quần dài mẫu 010,1,252000,19,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_010.png
+Quần dài mẫu 011,1,259000,22,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_011.png
+Quần dài mẫu 012,1,266000,25,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_012.png
+Quần dài mẫu 013,1,273000,6,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_013.png
+Quần dài mẫu 014,1,280000,9,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_014.png
+Quần dài mẫu 015,1,287000,12,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_015.png
+Quần dài mẫu 016,1,294000,15,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_016.png
+Quần dài mẫu 017,1,301000,18,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_017.png
+Quần dài mẫu 018,1,308000,21,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_018.png
+Quần dài mẫu 019,1,315000,24,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_019.png
+Quần dài mẫu 020,1,322000,5,Sản phẩm demo lớp Quần dài. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_1_020.png
+Áo chui đầu mẫu 001,2,239000,21,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_001.png
+Áo chui đầu mẫu 002,2,246000,24,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_002.png
+Áo chui đầu mẫu 003,2,253000,5,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_003.png
+Áo chui đầu mẫu 004,2,260000,8,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_004.png
+Áo chui đầu mẫu 005,2,267000,11,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_005.png
+Áo chui đầu mẫu 006,2,274000,14,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_006.png
+Áo chui đầu mẫu 007,2,281000,17,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_007.png
+Áo chui đầu mẫu 008,2,288000,20,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_008.png
+Áo chui đầu mẫu 009,2,295000,23,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_009.png
+Áo chui đầu mẫu 010,2,302000,4,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_010.png
+Áo chui đầu mẫu 011,2,309000,7,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_011.png
+Áo chui đầu mẫu 012,2,316000,10,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_012.png
+Áo chui đầu mẫu 013,2,323000,13,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_013.png
+Áo chui đầu mẫu 014,2,330000,16,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_014.png
+Áo chui đầu mẫu 015,2,337000,19,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_015.png
+Áo chui đầu mẫu 016,2,344000,22,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_016.png
+Áo chui đầu mẫu 017,2,351000,25,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_017.png
+Áo chui đầu mẫu 018,2,358000,6,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_018.png
+Áo chui đầu mẫu 019,2,365000,9,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_019.png
+Áo chui đầu mẫu 020,2,372000,12,Sản phẩm demo lớp Áo chui đầu. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_2_020.png
+Váy mẫu 001,3,279000,6,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_001.png
+Váy mẫu 002,3,286000,9,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_002.png
+Váy mẫu 003,3,293000,12,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_003.png
+Váy mẫu 004,3,300000,15,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_004.png
+Váy mẫu 005,3,307000,18,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_005.png
+Váy mẫu 006,3,314000,21,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_006.png
+Váy mẫu 007,3,321000,24,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_007.png
+Váy mẫu 008,3,328000,5,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_008.png
+Váy mẫu 009,3,335000,8,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_009.png
+Váy mẫu 010,3,342000,11,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_010.png
+Váy mẫu 011,3,349000,14,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_011.png
+Váy mẫu 012,3,356000,17,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_012.png
+Váy mẫu 013,3,363000,20,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_013.png
+Váy mẫu 014,3,370000,23,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_014.png
+Váy mẫu 015,3,377000,4,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_015.png
+Váy mẫu 016,3,384000,7,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_016.png
+Váy mẫu 017,3,391000,10,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_017.png
+Váy mẫu 018,3,398000,13,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_018.png
+Váy mẫu 019,3,405000,16,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_019.png
+Váy mẫu 020,3,412000,19,Sản phẩm demo lớp Váy. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_3_020.png
+Áo khoác mẫu 001,4,329000,13,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_001.png
+Áo khoác mẫu 002,4,336000,16,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_002.png
+Áo khoác mẫu 003,4,343000,19,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_003.png
+Áo khoác mẫu 004,4,350000,22,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_004.png
+Áo khoác mẫu 005,4,357000,25,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_005.png
+Áo khoác mẫu 006,4,364000,6,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_006.png
+Áo khoác mẫu 007,4,371000,9,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_007.png
+Áo khoác mẫu 008,4,378000,12,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_008.png
+Áo khoác mẫu 009,4,385000,15,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_009.png
+Áo khoác mẫu 010,4,392000,18,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_010.png
+Áo khoác mẫu 011,4,399000,21,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_011.png
+Áo khoác mẫu 012,4,406000,24,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_012.png
+Áo khoác mẫu 013,4,413000,5,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_013.png
+Áo khoác mẫu 014,4,420000,8,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_014.png
+Áo khoác mẫu 015,4,427000,11,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_015.png
+Áo khoác mẫu 016,4,434000,14,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_016.png
+Áo khoác mẫu 017,4,441000,17,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_017.png
+Áo khoác mẫu 018,4,448000,20,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_018.png
+Áo khoác mẫu 019,4,455000,23,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_019.png
+Áo khoác mẫu 020,4,462000,4,Sản phẩm demo lớp Áo khoác. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_4_020.png
+Xăng-đan mẫu 001,5,159000,20,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_001.png
+Xăng-đan mẫu 002,5,166000,23,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_002.png
+Xăng-đan mẫu 003,5,173000,4,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_003.png
+Xăng-đan mẫu 004,5,180000,7,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_004.png
+Xăng-đan mẫu 005,5,187000,10,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_005.png
+Xăng-đan mẫu 006,5,194000,13,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_006.png
+Xăng-đan mẫu 007,5,201000,16,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_007.png
+Xăng-đan mẫu 008,5,208000,19,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_008.png
+Xăng-đan mẫu 009,5,215000,22,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_009.png
+Xăng-đan mẫu 010,5,222000,25,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_010.png
+Xăng-đan mẫu 011,5,229000,6,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_011.png
+Xăng-đan mẫu 012,5,236000,9,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_012.png
+Xăng-đan mẫu 013,5,243000,12,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_013.png
+Xăng-đan mẫu 014,5,250000,15,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_014.png
+Xăng-đan mẫu 015,5,257000,18,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_015.png
+Xăng-đan mẫu 016,5,264000,21,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_016.png
+Xăng-đan mẫu 017,5,271000,24,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_017.png
+Xăng-đan mẫu 018,5,278000,5,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_018.png
+Xăng-đan mẫu 019,5,285000,8,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_019.png
+Xăng-đan mẫu 020,5,292000,11,Sản phẩm demo lớp Xăng-đan. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_5_020.png
+Áo sơ mi mẫu 001,6,219000,5,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_001.png
+Áo sơ mi mẫu 002,6,226000,8,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_002.png
+Áo sơ mi mẫu 003,6,233000,11,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_003.png
+Áo sơ mi mẫu 004,6,240000,14,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_004.png
+Áo sơ mi mẫu 005,6,247000,17,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_005.png
+Áo sơ mi mẫu 006,6,254000,20,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_006.png
+Áo sơ mi mẫu 007,6,261000,23,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_007.png
+Áo sơ mi mẫu 008,6,268000,4,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_008.png
+Áo sơ mi mẫu 009,6,275000,7,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_009.png
+Áo sơ mi mẫu 010,6,282000,10,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_010.png
+Áo sơ mi mẫu 011,6,289000,13,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_011.png
+Áo sơ mi mẫu 012,6,296000,16,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_012.png
+Áo sơ mi mẫu 013,6,303000,19,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_013.png
+Áo sơ mi mẫu 014,6,310000,22,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_014.png
+Áo sơ mi mẫu 015,6,317000,25,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_015.png
+Áo sơ mi mẫu 016,6,324000,6,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_016.png
+Áo sơ mi mẫu 017,6,331000,9,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_017.png
+Áo sơ mi mẫu 018,6,338000,12,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_018.png
+Áo sơ mi mẫu 019,6,345000,15,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_019.png
+Áo sơ mi mẫu 020,6,352000,18,Sản phẩm demo lớp Áo sơ mi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_6_020.png
+Giày thể thao mẫu 001,7,389000,12,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_001.png
+Giày thể thao mẫu 002,7,396000,15,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_002.png
+Giày thể thao mẫu 003,7,403000,18,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_003.png
+Giày thể thao mẫu 004,7,410000,21,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_004.png
+Giày thể thao mẫu 005,7,417000,24,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_005.png
+Giày thể thao mẫu 006,7,424000,5,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_006.png
+Giày thể thao mẫu 007,7,431000,8,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_007.png
+Giày thể thao mẫu 008,7,438000,11,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_008.png
+Giày thể thao mẫu 009,7,445000,14,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_009.png
+Giày thể thao mẫu 010,7,452000,17,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_010.png
+Giày thể thao mẫu 011,7,459000,20,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_011.png
+Giày thể thao mẫu 012,7,466000,23,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_012.png
+Giày thể thao mẫu 013,7,473000,4,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_013.png
+Giày thể thao mẫu 014,7,480000,7,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_014.png
+Giày thể thao mẫu 015,7,487000,10,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_015.png
+Giày thể thao mẫu 016,7,494000,13,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_016.png
+Giày thể thao mẫu 017,7,501000,16,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_017.png
+Giày thể thao mẫu 018,7,508000,19,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_018.png
+Giày thể thao mẫu 019,7,515000,22,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_019.png
+Giày thể thao mẫu 020,7,522000,25,Sản phẩm demo lớp Giày thể thao. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_7_020.png
+Túi mẫu 001,8,249000,19,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_001.png
+Túi mẫu 002,8,256000,22,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_002.png
+Túi mẫu 003,8,263000,25,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_003.png
+Túi mẫu 004,8,270000,6,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_004.png
+Túi mẫu 005,8,277000,9,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_005.png
+Túi mẫu 006,8,284000,12,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_006.png
+Túi mẫu 007,8,291000,15,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_007.png
+Túi mẫu 008,8,298000,18,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_008.png
+Túi mẫu 009,8,305000,21,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_009.png
+Túi mẫu 010,8,312000,24,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_010.png
+Túi mẫu 011,8,319000,5,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_011.png
+Túi mẫu 012,8,326000,8,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_012.png
+Túi mẫu 013,8,333000,11,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_013.png
+Túi mẫu 014,8,340000,14,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_014.png
+Túi mẫu 015,8,347000,17,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_015.png
+Túi mẫu 016,8,354000,20,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_016.png
+Túi mẫu 017,8,361000,23,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_017.png
+Túi mẫu 018,8,368000,4,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_018.png
+Túi mẫu 019,8,375000,7,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_019.png
+Túi mẫu 020,8,382000,10,Sản phẩm demo lớp Túi. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_8_020.png
+Bốt cổ ngắn mẫu 001,9,459000,4,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_001.png
+Bốt cổ ngắn mẫu 002,9,466000,7,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_002.png
+Bốt cổ ngắn mẫu 003,9,473000,10,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_003.png
+Bốt cổ ngắn mẫu 004,9,480000,13,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_004.png
+Bốt cổ ngắn mẫu 005,9,487000,16,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_005.png
+Bốt cổ ngắn mẫu 006,9,494000,19,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_006.png
+Bốt cổ ngắn mẫu 007,9,501000,22,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_007.png
+Bốt cổ ngắn mẫu 008,9,508000,25,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_008.png
+Bốt cổ ngắn mẫu 009,9,515000,6,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_009.png
+Bốt cổ ngắn mẫu 010,9,522000,9,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_010.png
+Bốt cổ ngắn mẫu 011,9,529000,12,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_011.png
+Bốt cổ ngắn mẫu 012,9,536000,15,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_012.png
+Bốt cổ ngắn mẫu 013,9,543000,18,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_013.png
+Bốt cổ ngắn mẫu 014,9,550000,21,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_014.png
+Bốt cổ ngắn mẫu 015,9,557000,24,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_015.png
+Bốt cổ ngắn mẫu 016,9,564000,5,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_016.png
+Bốt cổ ngắn mẫu 017,9,571000,8,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_017.png
+Bốt cổ ngắn mẫu 018,9,578000,11,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_018.png
+Bốt cổ ngắn mẫu 019,9,585000,14,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_019.png
+Bốt cổ ngắn mẫu 020,9,592000,17,Sản phẩm demo lớp Bốt cổ ngắn. Ảnh được lấy từ tập train của bộ dữ liệu phân loại trang phục và phóng mượt trên nền vuông để hiển thị.,images/catalog/train_9_020.png

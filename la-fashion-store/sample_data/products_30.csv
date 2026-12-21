@@ -1,0 +1,31 @@
+﻿name,category_id,price,stock,description,image
+Áo thun/áo kiểu mẫu 01,0,134000,11,Sản phẩm dữ liệu demo danh mục Áo thun/áo kiểu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_0_1.png
+Áo thun/áo kiểu mẫu 02,0,139000,12,Sản phẩm dữ liệu demo danh mục Áo thun/áo kiểu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_0_2.png
+Áo thun/áo kiểu mẫu 03,0,144000,13,Sản phẩm dữ liệu demo danh mục Áo thun/áo kiểu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_0_3.png
+Quần dài mẫu 01,1,151000,11,Sản phẩm dữ liệu demo danh mục Quần dài. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_1_1.png
+Quần dài mẫu 02,1,156000,12,Sản phẩm dữ liệu demo danh mục Quần dài. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_1_2.png
+Quần dài mẫu 03,1,161000,13,Sản phẩm dữ liệu demo danh mục Quần dài. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_1_3.png
+Áo chui đầu mẫu 01,2,168000,11,Sản phẩm dữ liệu demo danh mục Áo chui đầu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_2_1.png
+Áo chui đầu mẫu 02,2,173000,12,Sản phẩm dữ liệu demo danh mục Áo chui đầu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_2_2.png
+Áo chui đầu mẫu 03,2,178000,13,Sản phẩm dữ liệu demo danh mục Áo chui đầu. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_2_3.png
+Váy mẫu 01,3,185000,11,Sản phẩm dữ liệu demo danh mục Váy. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_3_1.png
+Váy mẫu 02,3,190000,12,Sản phẩm dữ liệu demo danh mục Váy. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_3_2.png
+Váy mẫu 03,3,195000,13,Sản phẩm dữ liệu demo danh mục Váy. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_3_3.png
+Áo khoác mẫu 01,4,202000,11,Sản phẩm dữ liệu demo danh mục Áo khoác. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_4_1.png
+Áo khoác mẫu 02,4,207000,12,Sản phẩm dữ liệu demo danh mục Áo khoác. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_4_2.png
+Áo khoác mẫu 03,4,212000,13,Sản phẩm dữ liệu demo danh mục Áo khoác. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_4_3.png
+Xăng-đan mẫu 01,5,219000,11,Sản phẩm dữ liệu demo danh mục Xăng-đan. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_5_1.png
+Xăng-đan mẫu 02,5,224000,12,Sản phẩm dữ liệu demo danh mục Xăng-đan. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_5_2.png
+Xăng-đan mẫu 03,5,229000,13,Sản phẩm dữ liệu demo danh mục Xăng-đan. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_5_3.png
+Áo sơ mi mẫu 01,6,236000,11,Sản phẩm dữ liệu demo danh mục Áo sơ mi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_6_1.png
+Áo sơ mi mẫu 02,6,241000,12,Sản phẩm dữ liệu demo danh mục Áo sơ mi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_6_2.png
+Áo sơ mi mẫu 03,6,246000,13,Sản phẩm dữ liệu demo danh mục Áo sơ mi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_6_3.png
+Giày thể thao mẫu 01,7,253000,11,Sản phẩm dữ liệu demo danh mục Giày thể thao. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_7_1.png
+Giày thể thao mẫu 02,7,258000,12,Sản phẩm dữ liệu demo danh mục Giày thể thao. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_7_2.png
+Giày thể thao mẫu 03,7,263000,13,Sản phẩm dữ liệu demo danh mục Giày thể thao. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_7_3.png
+Túi mẫu 01,8,270000,11,Sản phẩm dữ liệu demo danh mục Túi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_8_1.png
+Túi mẫu 02,8,275000,12,Sản phẩm dữ liệu demo danh mục Túi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_8_2.png
+Túi mẫu 03,8,280000,13,Sản phẩm dữ liệu demo danh mục Túi. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_8_3.png
+Bốt cổ ngắn mẫu 01,9,287000,11,Sản phẩm dữ liệu demo danh mục Bốt cổ ngắn. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_9_1.png
+Bốt cổ ngắn mẫu 02,9,292000,12,Sản phẩm dữ liệu demo danh mục Bốt cổ ngắn. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_9_2.png
+Bốt cổ ngắn mẫu 03,9,297000,13,Sản phẩm dữ liệu demo danh mục Bốt cổ ngắn. Ảnh được phóng to từ bộ dữ liệu huấn luyện để thử chức năng phân loại và tìm kiếm bằng ảnh.,images/demo_9_3.png

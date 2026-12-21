@@ -122,7 +122,7 @@ catalog-import/
     vay-den.jpg
 ```
 
-CSV cần các cột `name,category_id,price,stock,description,image`. `category_id` là số từ 0 đến 9 theo thứ tự danh mục trong ứng dụng; ảnh ghi đường dẫn tương đối tới CSV, ví dụ `images/ao-thun-basic.jpg`. Có thể sao chép mẫu từ `data/import_template.csv`, rồi thay nội dung và đặt CSV cạnh thư mục ảnh.
+CSV cần các cột `name,category_id,price,stock,description,image`. `category_id` là số từ 0 đến 9 theo thứ tự danh mục trong ứng dụng; ảnh ghi đường dẫn tương đối tới CSV, ví dụ `images/ao-thun-basic.jpg`. Có thể sao chép mẫu từ `data/import_template.csv`, rồi thay nội dung và đặt CSV cạnh thư mục ảnh. Dự án hiện kèm `sample_data/products.csv` với 200 sản phẩm demo và ảnh được lấy từ tập train; có thể tạo lại CSV/ảnh bằng `python tools/build_training_catalog.py`. Ảnh train gốc là 28×28 xám, nên bản 512×512 chỉ giúp hiển thị mượt và đúng tỉ lệ, không tương đương ảnh chụp sản phẩm.
 
 Khi API đang chạy, chạy trong Terminal tại thư mục gốc dự án:
 
